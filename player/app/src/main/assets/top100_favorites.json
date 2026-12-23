@@ -1,0 +1,602 @@
+[
+    {
+        "name":  "DD India (1080p)",
+        "url":  "https://fta.ektv.in/live/119/119_0.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s158251_ld_h15_aa.png?lock=720x540",
+        "category":  "General"
+    },
+    {
+        "name":  "DD National HD (1080p)",
+        "url":  "https://fta.ektv.in/live/15/master.m3u8",
+        "logo":  "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/DD%20National.png",
+        "category":  "Entertainment"
+    },
+    {
+        "name":  "DD News (1080p)",
+        "url":  "https://mumbai-edge.smartplaytv.in/DDNews/index.m3u8",
+        "logo":  "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/DD%20News%20HD.png",
+        "category":  "News"
+    },
+    {
+        "name":  "DD Sports (1080p)",
+        "url":  "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s158255_ld_h15_aa.png?lock=720x540",
+        "category":  "Sports"
+    },
+    {
+        "name":  "DD Kisan (1080p)",
+        "url":  "https://mumbai-edge.smartplaytv.in/DDKisan/index.m3u8",
+        "logo":  "https://i.imgur.com/x56WJEa.png",
+        "category":  "Infotainment"
+    },
+    {
+        "name":  "Sansad TV 2 HD (1080p)",
+        "url":  "https://d2lk5u59tns74c.cloudfront.net/out/v1/e4182054dce340da9e0ff38b6b3658a4/index.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s143761_ld_h15_aa.png?lock=720x540",
+        "category":  "News"
+    },
+    {
+        "name":  "Sansad TV 1 HD (1080p)",
+        "url":  "https://d2lk5u59tns74c.cloudfront.net/out/v1/fff8f20221d5456e8922e689d71dedc3/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SANSAD_TV_SYMHYP_1_HD/images/LOGO_HD/LOGO_HD_image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "NDTV India (1080p)",
+        "url":  "https://backupndtvindiaelemarchana.akamaized.net/hls/live/2004134/ndtvindia/master_1.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NDTV_INDIA/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "India TV Speed News (1080p)",
+        "url":  "https://cc-lyf4c0hwzg5dd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lyf4c0hwzg5dd/v1/vglive-sk-479089/main.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_INDIA_TV_SPEED_NEWS/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "India TV (1080p)",
+        "url":  "https://vg-indiatv-waves.vgcdn.net/vglive-sk-394591/playlist.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_INDIA_TV/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "News18 India (1080p)",
+        "url":  "https://n18syndication.akamaized.net/bpk-tv/News18_India_NW18_MOB/output01/master.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NEWS18_INDIA/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "India Today (1080p)",
+        "url":  "https://d2lk5u59tns74c.cloudfront.net/out/v1/d4435039c7d1433d9b9d0b6cdc9dd4ff/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_INDIA_TODAY/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "DD Bharati (720p)",
+        "url":  "https://cdn.pishow.tv/ott/live/10/master.m3u8",
+        "logo":  "https://i.imgur.com/4tfUIEo.png",
+        "category":  "Entertainment"
+    },
+    {
+        "name":  "Shemaroo Filmi Gaane (1080p)",
+        "url":  "https://prod-runn.cdn.runn.tv/shemaroo/stream/smrfgn/playlist.m3u8",
+        "logo":  "https://jiotvimages.cdn.jio.com/dare_images/images/channel/0d5b07555b2d4415aa9f145273095ed7.png",
+        "category":  "Movies"
+    },
+    {
+        "name":  "Epic Music Digital (1080p)",
+        "url":  "https://cc-3cyxq80qusspd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-3cyxq80qusspd/playlist.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHOWBOX/images/LOGO_HD/image.png",
+        "category":  "Music"
+    },
+    {
+        "name":  "Epic Kids Digital (1080p)",
+        "url":  "https://cc-t8lqe1o99pszu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-t8lqe1o99pszu/playlist.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GUBBARE/images/LOGO_HD/image.png",
+        "category":  "Kids"
+    },
+    {
+        "name":  "Epic TV Digital (1080p)",
+        "url":  "https://d1fodel5fjpe8b.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-68r9vf9490xt2/master.m3u8?ads.ads_cdn=cf\u0026ads.cdn=cf",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_EPIC/images/LOGO_HD/image.png",
+        "category":  "Infotainment"
+    },
+    {
+        "name":  "Epic Bharat Digital (1080p)",
+        "url":  "https://dt4psgz92awc5.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/naazara_tv/master.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/GNLZZGG0032BW6T.png?lock=720x540",
+        "category":  "Infotainment"
+    },
+    {
+        "name":  "Zee Cinema HD (1080p)",
+        "url":  "https://j6nfugukcl.gpcdn.net/tile_5/master.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZEE_CINEMA/images/LOGO_HD/LOGO_HD_image.png",
+        "category":  "Movies"
+    },
+    {
+        "name":  "Epic Crimes (1080p)",
+        "url":  "https://cc-wsuyg2uxeak04.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wsuyg2uxeak04/master.m3u8",
+        "logo":  "https://i.imgur.com/a5kaqDc.png",
+        "category":  "Infotainment"
+    },
+    {
+        "name":  "RT India (1080p)",
+        "url":  "https://mumbai-edge.smartplaytv.in/RTIndia/index.m3u8",
+        "logo":  "https://upload.wikimedia.org/wikipedia/commons/a/a0/Russia-today-logo.svg",
+        "category":  "News"
+    },
+    {
+        "name":  "Punjabi Shorts (1080p)",
+        "url":  "https://gtc.ottlive.co.in/punjabshort/index.m3u8",
+        "logo":  "https://www.thegtcnetwork.com/punjabi-shorts.jpg",
+        "category":  "Movies"
+    },
+    {
+        "name":  "Dangal 2 (720p)",
+        "url":  "https://live-dangal2.akamaized.net/liveabr/playlist.m3u8",
+        "logo":  "https://i.imgur.com/BEr1r7L.png",
+        "category":  "Entertainment"
+    },
+    {
+        "name":  "Dangal TV (720p)",
+        "url":  "https://live-dangal.akamaized.net/liveabr/playlist.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DANGAL/images/LOGO_HD/image.png",
+        "category":  "Entertainment"
+    },
+    {
+        "name":  "Shemaroo Umang (720p)",
+        "url":  "https://airtelapp.shemaroo.com/shemarooumang/smil:shemarooumangadp.smil/playlist.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s143779_ld_h15_aa.png?lock=720x540",
+        "category":  "Entertainment"
+    },
+    {
+        "name":  "Shemaroo TV (720p)",
+        "url":  "https://airtelapp.shemaroo.com/shemarootv/smil:shemarootvadp.smil/playlist.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHEMAROO_TV/images/LOGO_HD/image.png",
+        "category":  "Entertainment"
+    },
+    {
+        "name":  "Aaj Tak HD (1080p)",
+        "url":  "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_AAJ_TAK/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "ABP News (1080p)",
+        "url":  "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s158138_ld_h15_aa.png?lock=720x540",
+        "category":  "News"
+    },
+    {
+        "name":  "Sony Max (720p)",
+        "url":  "https://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s157590_ld_h15_aa.png?lock=720x540",
+        "category":  "Movies"
+    },
+    {
+        "name":  "Times Now Navbharat (1080p)",
+        "url":  "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a5ee7c4e7a2a4b15a22a3bcf523b9776/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TIMES_NOW_NAVBHARAT_HD/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "Republic TV (1080p)",
+        "url":  "https://samsung-republictv.amagi.tv/ts-ap-s1-n1/playlist/samsungin-republictv-samsungindia/playlist.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s143723_ld_h15_aa.png?lock=720x540",
+        "category":  "News"
+    },
+    {
+        "name":  "Zee News (1080p)",
+        "url":  "https://dknttpxmr0dwf.cloudfront.net/index_57.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/GNLZZGG0023VWYC.png?lock=720x540",
+        "category":  "News"
+    },
+    {
+        "name":  "PTC Punjabi Gold (1080p)",
+        "url":  "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/6e14bac6d0384e129521a4d005188bfb/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PTC_PUNJABI_GOLD/images/LOGO_HD/image.png",
+        "category":  "Movies"
+    },
+    {
+        "name":  "News Nation 81 (1080p)",
+        "url":  "https://live.newsnation81.com/newsnation81/newsnation81/index.m3u8",
+        "logo":  "https://jiotvimages.cdn.jio.com/dare_images/images/News_Nation_81.png",
+        "category":  "News"
+    },
+    {
+        "name":  "PTC Punjabi HD (1080p)",
+        "url":  "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/3e22a9c278db4e3eb779afd42e41b0a6/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PTC_PUNJABI/images/LOGO_HD/image.png",
+        "category":  "Entertainment"
+    },
+    {
+        "name":  "News Nation (1080p)",
+        "url":  "https://cc-52950m0v2qv0p.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-52950m0v2qv0p/nntv/national/index.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s143596_ld_h15_aa.png?lock=720x540",
+        "category":  "News"
+    },
+    {
+        "name":  "TV9 Bharatvarsh (1080p)",
+        "url":  "https://amg01106-amg01106c2-amgplt0747.playout.now3.amagi.tv/amg01106c2/hls.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TV9_BHARATVARSH/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "Good News Today (1080p)",
+        "url":  "https://d2lk5u59tns74c.cloudfront.net/out/v1/75f3183e143240a29fbddd502a6a3f8d/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GOOD_NEWS_TODAY/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "Sudarshan News (1080p)",
+        "url":  "https://ott.livelegitpro.in/sudarshannews/sudarshannews/tracks-v1/index.fmp4.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SUDARSHAN_NEWS/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "NDTV 24x7 (720p)",
+        "url":  "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/NDTV24x7.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s154895_ld_h15_aa.png?lock=720x540",
+        "category":  "News"
+    },
+    {
+        "name":  "CNBC Awaaz (1080p)",
+        "url":  "https://n18syndication.akamaized.net/bpk-tv/CNBC_Awaaz_NW18_MOB/output01/master.m3u8",
+        "logo":  "https://jiotvimages.cdn.jio.com/dare_images/images/CNBCAwaaz.png",
+        "category":  "Business"
+    },
+    {
+        "name":  "Zoom (India) (720p)",
+        "url":  "https://dai.google.com/linear/hls/event/JCAm25qkRXiKcK1AJMlvKQ/master.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZOOM/images/LOGO_HD/image.png",
+        "category":  "Music"
+    },
+    {
+        "name":  "Discovery Science (India) (1080p)",
+        "url":  "http://edge02.cdn.omxx.net/live/in/in/discovery/discovery_science/index.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s159107_ld_h15_aa.png?lock=720x540",
+        "category":  "Infotainment"
+    },
+    {
+        "name":  "Punjabi Hits (1080p)",
+        "url":  "https://legitpro.co.in/punjabihits/punjabihits/index.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s143691_ld_h15_aa.png?lock=720x540",
+        "category":  "Music"
+    },
+    {
+        "name":  "Discovery Channel (India) HD (1080p)",
+        "url":  "http://45.251.32.131:8096/DISCOVERY_HD/index.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s159106_ld_h15_aa.png?lock=720x540",
+        "category":  "Infotainment"
+    },
+    {
+        "name":  "Living India News (1080p)",
+        "url":  "https://livingindia.ottlive.co.in/livingindia/index.m3u8",
+        "logo":  "https://i.imgur.com/YikaJvd.png",
+        "category":  "News"
+    },
+    {
+        "name":  "Zee Business (1080p)",
+        "url":  "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zee_business/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/af1b3fa3-f56d-4741-9c63-78409a798988/main.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/GNLZZGG00230YYJ.png?lock=720x540",
+        "category":  "Business"
+    },
+    {
+        "name":  "Qello Concerts by Stingray (1080p)",
+        "url":  "https://lotus.stingray.com/manifest/qello-qello001-montreal/samsungtvplus/master.m3u8",
+        "logo":  "https://i.imgur.com/IRyFTWq.png",
+        "category":  "Music"
+    },
+    {
+        "name":  "Chardikla Time TV North America (1080p)",
+        "url":  "https://chardikalanorthamerica.gigabitcdn.net/in-chardikala/chardikala-north-usa/playlist.m3u8",
+        "logo":  "https://i.imgur.com/IUeMFey.jpg",
+        "category":  "News"
+    },
+    {
+        "name":  "Big Magic (576p)",
+        "url":  "http://103.175.73.12:8080/live/13/13_0.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/GNLZZGG002YJ850.png?lock=720x540",
+        "category":  "Entertainment"
+    },
+    {
+        "name":  "Star Sports Khel (1080p)",
+        "url":  "http://103.175.73.12:8080/live/151/151_0.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_STAR_SPORTS_KHEL/images/LOGO_HD/LOGO_HD_image.png",
+        "category":  "Sports"
+    },
+    {
+        "name":  "ZB Cartoon (1080p)",
+        "url":  "https://server.zillarbarta.com/zbcatun/video.m3u8",
+        "logo":  "https://jiotvimages.cdn.jio.com/dare_images/images/zbcatun.png",
+        "category":  "Kids"
+    },
+    {
+        "name":  "Sony Entertainment Television HD (1080p)",
+        "url":  "http://38.96.178.205/SONYHD/index.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s159096_ld_h15_aa.png?lock=720x540",
+        "category":  "Entertainment"
+    },
+    {
+        "name":  "Nattuvartha (1080p)",
+        "url":  "https://live.skystream.in/live/nattuvartha5945/tracks-v1a1/mono.m3u8",
+        "logo":  "https://play-lh.googleusercontent.com/JE-7AIjcXGkR-Mx9aeKdqXcwOScBGKSS7HdQmr6lOEpeU7Xle8SwY59Vv0iH4YyhW7CjySJaHJyN1iky2zun",
+        "category":  "Entertainment"
+    },
+    {
+        "name":  "CNN News 18 (1080p)",
+        "url":  "https://n18syndication.akamaized.net/bpk-tv/CNN_News18_NW18_MOB/output01/master.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s142747_ld_h15_aa.png?lock=720x540",
+        "category":  "News"
+    },
+    {
+        "name":  "Epic Music (576p)",
+        "url":  "https://fta.ektv.in/live/469/master.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHOWBOX/images/LOGO_HD/image.png",
+        "category":  "Music"
+    },
+    {
+        "name":  "Epic Bharat (576p)",
+        "url":  "https://fta.ektv.in/live/471/master.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/GNLZZGG0032BW6T.png?lock=720x540",
+        "category":  "Infotainment"
+    },
+    {
+        "name":  "B4U Movies (576p)",
+        "url":  "https://cdn.pishow.tv/ott/live/419/master.m3u8",
+        "logo":  "https://i.imgur.com/M9kMFJl.png",
+        "category":  "Movies"
+    },
+    {
+        "name":  "9XM (1080p)",
+        "url":  "https://wiselp.wiseplayout.com/9XM/master.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_9XM/images/LOGO_HD/image.png",
+        "category":  "Music"
+    },
+    {
+        "name":  "Colors Cineplex (576p)",
+        "url":  "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/ColorsCineplexUK.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS_CINEPLEX/images/LOGO_HD/image.png",
+        "category":  "Movies"
+    },
+    {
+        "name":  "India Ahead (576p)",
+        "url":  "https://cdn.pishow.tv/ott/live/269/master.m3u8",
+        "logo":  "https://i.imgur.com/hBkTmf9.png",
+        "category":  "News"
+    },
+    {
+        "name":  "9X Jalwa (1080p)",
+        "url":  "https://wiselp.wiseplayout.com/9X_Jalwa/master.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_9X_JALWA/images/LOGO_HD/image.png",
+        "category":  "Music"
+    },
+    {
+        "name":  "Goldmines Action (576p)",
+        "url":  "https://fta.ektv.in/live/584/master.m3u8",
+        "logo":  "https://yt3.googleusercontent.com/_X6U6bMLF-pTu5wBMFwsSI6aubGrXk2B0kUKdGiLIMqFLyDIne4Ot4ro76BS1S8fX3pWcCwS=s900-c-k-c0x00ffffff-no-rj",
+        "category":  "Movies"
+    },
+    {
+        "name":  "Goldmines Bollywood (576p)",
+        "url":  "https://mumt03.tangotv.in/Dsly5z3HGOLDMINESBOLLYWOOD/index.m3u8",
+        "logo":  "https://i.imgur.com/6mNQ9mM.png",
+        "category":  "Movies"
+    },
+    {
+        "name":  "Goldmines Movies (576p)",
+        "url":  "https://mumt04.tangotv.in/m18aqlK4GOLDMINEMOVIES/index.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s142881_ld_h15_aa.png?lock=720x540",
+        "category":  "Movies"
+    },
+    {
+        "name":  "Goldmines (576p)",
+        "url":  "https://mumt04.tangotv.in/m18aqlK4GOLDMINES/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GOLDMINES/images/LOGO_HD/image.png",
+        "category":  "Movies"
+    },
+    {
+        "name":  "9X Tashan (1080p)",
+        "url":  "https://amg01281-9xmediapvtltd-9xtashan-samsungin-xz1sd.amagi.tv/playlist/amg01281-9xmediapvtltd-9xtashan-samsungin/playlist.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_9X_TASHAN/images/LOGO_HD/image.png",
+        "category":  "Music"
+    },
+    {
+        "name":  "Mirror Now (720p)",
+        "url":  "https://dai.google.com/linear/hls/event/ClPOullTQky5vGPf7fMZ8g/master.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_MIRROR_NOW/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "First India News (576p)",
+        "url":  "https://fta.ektv.in/live/596/master.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FIRST_INDIA_NEWS_RAJASTHAN/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "Northeast Live (720p)",
+        "url":  "https://server.thelegitpro.in/northeastlive/northeastlive/index.fmp4.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NORTH_EAST_LIVE/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "Ananda Barta (720p)",
+        "url":  "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8",
+        "logo":  "https://jiotvimages.cdn.jio.com/dare_images/images/Anand_Barta.png",
+        "category":  "News"
+    },
+    {
+        "name":  "Prarthana Life (720p)",
+        "url":  "https://livetv.tarangplus.in/prarthana-origin/live/playlist.m3u8",
+        "logo":  "https://jiotvimages.cdn.jio.com/dare_images/images/Prarthana_Life.png",
+        "category":  "General"
+    },
+    {
+        "name":  "Subhavaartha TV (720p)",
+        "url":  "https://2mk9qae4rwyb-hls-live.wmncdn.net/shubhavartha/live.stream/playlist.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SUBHAVAARTHA/images/LOGO_HD/image.png",
+        "category":  "Devotional"
+    },
+    {
+        "name":  "ZillarBarta News (720p)",
+        "url":  "https://server.zillarbarta.com/zillarbarta/index.m3u8",
+        "logo":  "https://jiotvimages.cdn.jio.com/dare_images/images/zillarbarta.png",
+        "category":  "News"
+    },
+    {
+        "name":  "Movies Now HD (576p)",
+        "url":  "http://27.124.71.27/Movies_Now/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_MOVIES_NOW/images/LOGO_HD/image.png",
+        "category":  "Movies"
+    },
+    {
+        "name":  "Zingabad (1080p)",
+        "url":  "https://stream.ottlive.co.in/zingabad/index.m3u8",
+        "logo":  "https://d229kpbsb5jevy.cloudfront.net/yupptvnew/content/common/logos/channel/logos/zingabad.png",
+        "category":  "Music"
+    },
+    {
+        "name":  "B4U Kadak (576p)",
+        "url":  "https://cdn.pishow.tv/ott/live/227/master.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s142695_ld_h15_aa.png?lock=720x540",
+        "category":  "Movies"
+    },
+    {
+        "name":  "7X Music (1080p)",
+        "url":  "https://7xshreeshyam.akamaized.net/7XPunjabi/index.m3u8",
+        "logo":  "https://jiotvimages.cdn.jio.com/dare_images/images/7X_Music.png",
+        "category":  "Music"
+    },
+    {
+        "name":  "Republic Bharat (576p)",
+        "url":  "https://cdn.pishow.tv/ott/live/1053/master.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s143724_ld_h15_aa.png?lock=720x540",
+        "category":  "News"
+    },
+    {
+        "name":  "PTC Simran (1080p)",
+        "url":  "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/3bc92ffb55814535801f929a1ac96c57/index.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/GNLZZGG002NG05K.png?lock=720x540",
+        "category":  "Devotional"
+    },
+    {
+        "name":  "Chardikla Gurbaani TV (1080p)",
+        "url":  "https://chardikalatimestv.gigabitcdn.net/in-chardikala/chardikala-gurbani-tv/playlist.m3u8",
+        "logo":  "https://i.imgur.com/NXD8CPq.png",
+        "category":  "News"
+    },
+    {
+        "name":  "Chardikla Time TV (1080p)",
+        "url":  "https://chardikalagurbanitv.gigabitcdn.net/in-chardikala/chardikala-timetv/playlist.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_CHARDIKLA_TIME_TV/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "Music India (576p)",
+        "url":  "https://fta.ektv.in/live/158/master.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s143563_ld_h15_aa.png?lock=720x540",
+        "category":  "Music"
+    },
+    {
+        "name":  "Sanskar TV (1080p)",
+        "url":  "https://d2lk5u59tns74c.cloudfront.net/out/v1/bc57af15b4df4200af5fa4c1d6ab0a72/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SANSKAR/images/LOGO_HD/image.png",
+        "category":  "Devotional"
+    },
+    {
+        "name":  "Satsang TV (1080p)",
+        "url":  "https://d2lk5u59tns74c.cloudfront.net/out/v1/e903e03c2b414ee0b74db68d7779ccad/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SATSANG/images/LOGO_HD/image.png",
+        "category":  "Devotional"
+    },
+    {
+        "name":  "Balle Balle HD (1080p)",
+        "url":  "https://mcncdndigital.com/WorldPunjabiTV/livestream/playlist.m3u8",
+        "logo":  "https://jiotvimages.cdn.jio.com/dare_images/images/Balle_Balle_TV.png",
+        "category":  "Music"
+    },
+    {
+        "name":  "Food Food (1080p)",
+        "url":  "https://d2lk5u59tns74c.cloudfront.net/out/v1/ffc601b3dc8d41c5b09115702538d75a/index.m3u8",
+        "logo":  "https://jiotvimages.cdn.jio.com/dare_images/images/Food_Food.png",
+        "category":  "Infotainment"
+    },
+    {
+        "name":  "News18 Punjab/Haryana/Himachal (1080p)",
+        "url":  "https://n18syndication.akamaized.net/bpk-tv/News18_Punjab_Haryana_HP_NW18_MOB/output01/master.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NEWS18_PUNJAB_HARYANA/images/LOGO_HD/image.png",
+        "category":  "News"
+    },
+    {
+        "name":  "Channel Divya (1080p)",
+        "url":  "https://d2lk5u59tns74c.cloudfront.net/out/v1/40f46fa036df45ee9d28b6eda42eb27c/index.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s143010_ld_h15_aa.png?lock=720x540",
+        "category":  "Devotional"
+    },
+    {
+        "name":  "Disney International HD (1080p)",
+        "url":  "http://58.147.140.106:8000/play/a0bi/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DISNEY_INTERNATIONAL_HD/images/LOGO_HD/image.png",
+        "category":  "Kids"
+    },
+    {
+        "name":  "Divya Bhajan (1080p)",
+        "url":  "https://jmp2.uk/stvp-IN1600002IQ",
+        "logo":  "https://jiotvimages.cdn.jio.com/dare_images/images/DivyaBhajan.png",
+        "category":  "Devotional"
+    },
+    {
+        "name":  "Total TV Haryana (1080p)",
+        "url":  "https://d2lk5u59tns74c.cloudfront.net/out/v1/4836fb71b5764f70ab1f3815e0295dfd/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TOTAL_TV/images/LOGO_HD/image.png",
+        "category":  "General"
+    },
+    {
+        "name":  "MTV (India) (396p)",
+        "url":  "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:mtvindia.smil/playlist.m3u8",
+        "logo":  "https://static.wikia.nocookie.net/logopedia/images/d/d2/MTV_2021_%283D%29_%28Print%29.svg/revision/latest?cb=20220218200449",
+        "category":  "Music"
+    },
+    {
+        "name":  "India News Haryana (576p)",
+        "url":  "https://fta.ektv.in/live/590/master.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s143192_ld_h15_aa.png?lock=720x540",
+        "category":  "News"
+    },
+    {
+        "name":  "Goldmines 2 (576p)",
+        "url":  "https://mumt03.tangotv.in/Dsly5z3HGOLDMINES2/index.m3u8",
+        "logo":  null,
+        "category":  "Movies"
+    },
+    {
+        "name":  "Prarthana Bhawan TV (576p)",
+        "url":  "https://fta.ektv.in/live/623/master.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PRARTHANA_BHAWAN/images/LOGO_HD/image.png",
+        "category":  "General"
+    },
+    {
+        "name":  "PTC Music (720p)",
+        "url":  "https://d2lk5u59tns74c.cloudfront.net/out/v1/f913cf893c594f73b114216e74a2efbc/index.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PTC_MUSIC/images/LOGO_HD/image.png",
+        "category":  "Music"
+    },
+    {
+        "name":  "Aastha Prime 1 (720p)",
+        "url":  "https://aasthaott.akamaized.net/110923/smil:aasthaprime1.smil/master.m3u8",
+        "logo":  "https://i.imgur.com/LyWSMJS.png",
+        "category":  "Devotional"
+    },
+    {
+        "name":  "Sadhna (720p)",
+        "url":  "https://6n3yow8pl9ok-hls-live.5centscdn.com/sadhanalivetv/live.stream/playlist.m3u8",
+        "logo":  "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SADHNA/images/LOGO_HD/image.png",
+        "category":  "Devotional"
+    },
+    {
+        "name":  "Vedic (720p)",
+        "url":  "https://d2lk5u59tns74c.cloudfront.net/out/v1/5812b1a12b62482f83c38f9c8d34cb5a/index.m3u8",
+        "logo":  "https://dtil.tmsimg.com/assets/s144069_ld_h15_aa.png?lock=720x540",
+        "category":  "Devotional"
+    }
+]

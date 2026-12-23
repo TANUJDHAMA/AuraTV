@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.AuraTV" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <!-- AuraTV charcoal-violet canvas, so launch and window bg match the app -->
+        <item name="android:windowBackground">#0A0912</item>
+        <item name="android:statusBarColor">#0A0912</item>
+        <item name="android:navigationBarColor">#0A0912</item>
+    </style>
+</resources>

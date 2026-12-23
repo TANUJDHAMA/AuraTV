@@ -1,0 +1,111 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.78"
+        android:scaleY="0.78">
+
+        <!-- Apple-glass dark rounded TV display frame -->
+        <path
+            android:pathData="M21,28 h66 a8,8 0 0 1 8,8 v36 a8,8 0 0 1 -8,8 h-66 a8,8 0 0 1 -8,-8 v-36 a8,8 0 0 1 8,-8 z"
+            android:fillColor="#EB120E24" />
+
+        <!-- Subtle ambient glow inside the TV screen -->
+        <path android:pathData="M23,30 h62 a6,6 0 0 1 6,6 v32 a6,6 0 0 1 -6,6 h-62 a6,6 0 0 1 -6,-6 v-32 a6,6 0 0 1 6,-6 z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="50"
+                    android:centerY="52"
+                    android:gradientRadius="36">
+                    <item android:offset="0.0" android:color="#55FF3D81" />
+                    <item android:offset="0.55" android:color="#2E7B61FF" />
+                    <item android:offset="1.0" android:color="#000B0916" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Glossy gradient TV bezel border -->
+        <path
+            android:pathData="M21,28 h66 a8,8 0 0 1 8,8 v36 a8,8 0 0 1 -8,8 h-66 a8,8 0 0 1 -8,-8 v-36 a8,8 0 0 1 8,-8 z"
+            android:fillColor="#00000000"
+            android:strokeWidth="3.2">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="14"
+                    android:startY="28"
+                    android:endX="94"
+                    android:endY="80">
+                    <item android:offset="0.0" android:color="#FFFF8F5E" />
+                    <item android:offset="0.5" android:color="#E6FFFFFF" />
+                    <item android:offset="1.0" android:color="#FF9A83FF" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Minimalist TV stand feet -->
+        <path
+            android:pathData="M37,80 L32,87"
+            android:strokeWidth="3.4"
+            android:strokeLineCap="round"
+            android:strokeColor="#CCFF7A45" />
+        <path
+            android:pathData="M71,80 L76,87"
+            android:strokeWidth="3.4"
+            android:strokeLineCap="round"
+            android:strokeColor="#CC7B61FF" />
+        <path
+            android:pathData="M42,87 L66,87"
+            android:strokeWidth="2.8"
+            android:strokeLineCap="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="42"
+                    android:startY="87"
+                    android:endX="66"
+                    android:endY="87">
+                    <item android:offset="0.0" android:color="#FFFF7A45" />
+                    <item android:offset="0.5" android:color="#FFFFFFFF" />
+                    <item android:offset="1.0" android:color="#FF7B61FF" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Vibrant rounded Live Play triangle inside TV screen -->
+        <path android:pathData="M44,41 C44,39.2 46,38.1 47.6,39.1 L67.8,51.6 C69.3,52.5 69.3,54.7 67.8,55.6 L47.6,68.1 C46,69.1 44,68 44,66.2 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="44"
+                    android:startY="39"
+                    android:endX="69"
+                    android:endY="68">
+                    <item android:offset="0.0" android:color="#FFFF7A45" />
+                    <item android:offset="0.5" android:color="#FFFF3D81" />
+                    <item android:offset="1.0" android:color="#FF7B61FF" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Live broadcast signal dot (top-right inside screen) -->
+        <path
+            android:pathData="M81,38.5 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0"
+            android:fillColor="#FFFF4D6D" />
+
+        <!-- Subtle specular glass highlight along top edge -->
+        <path
+            android:pathData="M27,32.5 L68,32.5"
+            android:strokeWidth="1.6"
+            android:strokeLineCap="round"
+            android:strokeColor="#38FFFFFF" />
+
+    </group>
+</vector>
