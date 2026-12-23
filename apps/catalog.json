@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "releaseTag": "apps-v1",
+  "updated": "2026-12-24",
+  "apps": [
+    {
+      "id": "auratv-player",
+      "name": "AuraTV Player",
+      "category": "Live TV",
+      "description": "Fast, lightweight AuraTV IPTV player with 11 curated categories, search, direct CH+/CH- zapping, and Top 100 Hindi/Haryanvi/Punjabi/English favorites.",
+      "fileName": "AuraTV-Player-v1.0.2.apk",
+      "sizeBytes": 5465514,
+      "abi": "arm64-v8a, armeabi-v7a",
+      "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/AuraTV-Player-v1.0.2.apk"
+    },
+    {
+      "id": "smarttube",
+      "name": "SmartTube",
+      "category": "Video",
+      "description": "Ad-free YouTube client built for Android TV remotes with SponsorBlock support.",
+      "fileName": "SmartTube-arm32.apk",
+      "sizeBytes": 25681348,
+      "abi": "armeabi-v7a",
+      "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/SmartTube-arm32.apk"
+    },
+    {
+      "id": "moviebox-tv",
+      "name": "MovieBox TV",
+      "category": "Movies & Shows",
+      "description": "Streaming movies and series client optimized for Android TV.",
+      "fileName": "MovieBoxTV-arm32.apk",
+      "sizeBytes": 40498276,
+      "abi": "armeabi-v7a",
+      "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/MovieBoxTV-arm32.apk"
+    },
+    {
+      "id": "netmirror-tv",
+      "name": "NetMirror TV",
+      "category": "Movies & Shows",
+      "description": "OTT mirror streaming hub for Android TV.",
+      "fileName": "NetMirror-StreamHub-arm32.apk",
+      "sizeBytes": 55722491,
+      "abi": "armeabi-v7a",
+      "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/NetMirror-StreamHub-arm32.apk"
+    },
+    {
+      "id": "cloud-tv-channels",
+      "name": "Cloud TV Channels",
+      "category": "Live TV",
+      "description": "Live Indian TV channels app for Android TV.",
+      "fileName": "CloudTVChannels.apk",
+      "sizeBytes": 19081546,
+      "abi": "universal",
+      "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/CloudTVChannels.apk"
+    },
+    {
+      "id": "tv-bro",
+      "name": "TV Bro",
+      "category": "Utility",
+      "description": "Lightweight web browser designed for TV D-pad remotes.",
+      "fileName": "TVBro-arm32.apk",
+      "sizeBytes": 4123317,
+      "abi": "armeabi-v7a",
+      "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/TVBro-arm32.apk"
+    },
+    {
+      "id": "cx-file-explorer",
+      "name": "Cx File Explorer",
+      "category": "Utility",
+      "description": "Clean file manager with local/USB/SMB access for TVs.",
+      "fileName": "CxFileExplorer-arm32.apk",
+      "sizeBytes": 11577546,
+      "abi": "armeabi-v7a",
+      "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/CxFileExplorer-arm32.apk"
+    },
+    {
+      "id": "localsend",
+      "name": "LocalSend",
+      "category": "Utility",
+      "description": "Open-source local Wi-Fi file transfer between phone, PC, and TV.",
+      "fileName": "LocalSend-arm32.apk",
+      "sizeBytes": 39654267,
+      "abi": "armeabi-v7a",
+      "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/LocalSend-arm32.apk"
+    }
+  ]
+}

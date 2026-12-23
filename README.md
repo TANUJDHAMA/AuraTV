@@ -15,6 +15,22 @@
 
 ---
 
+## Optional TV Apps — [`apps-v1`](https://github.com/TANUJDHAMA/AuraTV/releases/tag/apps-v1)
+On-demand APKs hosted cleanly in GitHub Releases (machine-readable manifest: [`apps/catalog.json`](apps/catalog.json)) so the companion app can download and push any app to your TV when online:
+
+| App | Category | APK | Size |
+| :--- | :--- | :--- | :--- |
+| **AuraTV Player** | Live TV | `AuraTV-Player-v1.0.2.apk` | `5.2 MB` |
+| **SmartTube** | Video | `SmartTube-arm32.apk` | `24.5 MB` |
+| **MovieBox TV** | Movies & Shows | `MovieBoxTV-arm32.apk` | `38.6 MB` |
+| **NetMirror TV** | Movies & Shows | `NetMirror-StreamHub-arm32.apk` | `53.1 MB` |
+| **Cloud TV Channels** | Live TV | `CloudTVChannels.apk` | `18.2 MB` |
+| **TV Bro** | Utility | `TVBro-arm32.apk` | `3.9 MB` |
+| **Cx File Explorer** | Utility | `CxFileExplorer-arm32.apk` | `11.0 MB` |
+| **LocalSend** | Utility | `LocalSend-arm32.apk` | `37.8 MB` |
+
+---
+
 ## Features
 
 ### AuraTV Home `1.0.1` (TV Launcher)
