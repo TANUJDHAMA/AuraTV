@@ -1,0 +1,21 @@
+{
+  "id": "redmi_mi_box",
+  "name": "Mi Box / TV Stick / Redmi TV",
+  "description": "Safe debloat for Xiaomi Mi Box S, TV Stick, TV Stick 4K & Redmi Smart TVs.",
+  "matchBrands": ["redmi", "xiaomi"],
+  "matchDevices": ["once", "aquaman", "tarzan", "mibox", "mibox3", "mibox4", "sherlock"],
+  "matchModels": ["mibox", "mdz-", "mi tv stick", "redmi"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx", "com.mitv.tvhome"],
+  "disablePackages": [
+    "com.mitv.tvhome.atv",
+    "com.xiaomi.statistic",
+    "com.miui.analytics",
+    "com.xiaomi.mitv.analytics",
+    "com.xiaomi.mitv.shop",
+    "com.google.android.feedback",
+    "com.android.printspooler",
+    "com.android.bips"
+  ]
+}

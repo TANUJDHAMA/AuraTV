@@ -1,0 +1,21 @@
+{
+  "id": "nvidia_shield",
+  "name": "NVIDIA Shield TV / Shield Pro",
+  "description": "Safe debloat for NVIDIA Shield (2015/2017/2019/Pro) telemetry, feedback, and unused promos.",
+  "matchBrands": ["nvidia"],
+  "matchDevices": ["darcy", "foster", "mdarcy", "sif", "shield"],
+  "matchModels": ["shield android tv", "shield tv"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx", "com.google.android.leanbacklauncher"],
+  "disablePackages": [
+    "com.nvidia.feedback",
+    "com.nvidia.stats",
+    "com.nvidia.diagtools",
+    "com.nvidia.shield.welcome",
+    "com.google.android.feedback",
+    "com.google.android.play.games",
+    "com.android.printspooler",
+    "com.android.bips"
+  ]
+}

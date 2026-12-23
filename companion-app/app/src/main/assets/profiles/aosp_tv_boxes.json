@@ -1,0 +1,20 @@
+{
+  "id": "aosp_tv_boxes",
+  "name": "AOSP / Streaming TV Boxes (MeCool / Amlogic / Rockchip)",
+  "description": "Safe debloat for Android TV & AOSP streaming boxes (MeCool, Minix, Beelink, Tanix, X96, TX3, H96, Amlogic, Rockchip, Allwinner).",
+  "matchBrands": ["mecool", "minix", "beelink", "tanix", "amlogic", "rockchip", "allwinner", "ugoos", "h96", "x96", "tx3", "droidlogic", "homatics", "kinhank"],
+  "matchDevices": ["amlogic", "rockchip", "allwinner", "rk3", "s905", "s912", "s922", "h616", "h618", "p212", "p281"],
+  "matchModels": ["mecool", "minix", "beelink", "tanix", "x96", "tx3", "h96", "km2", "km6", "km7", "homatics", "ugoos"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx", "com.droidlogic.mboxlauncher", "com.android.launcher3"],
+  "disablePackages": [
+    "com.google.android.feedback",
+    "com.android.feedback",
+    "com.android.printspooler",
+    "com.android.bips",
+    "com.android.wallpaperbackup",
+    "com.android.cts.ctsshim",
+    "com.android.cts.priv.ctsshim"
+  ]
+}

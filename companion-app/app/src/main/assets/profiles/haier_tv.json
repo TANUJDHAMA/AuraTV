@@ -1,0 +1,20 @@
+{
+  "id": "haier_tv",
+  "name": "Haier Android TV / Google TV",
+  "description": "Safe debloat for Haier smart TV telemetry, feedback, and unused print services.",
+  "matchBrands": ["haier"],
+  "matchDevices": ["haier"],
+  "matchModels": ["haier"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.haier.tv.appstore",
+    "com.haier.feedback",
+    "com.google.android.feedback",
+    "com.android.feedback",
+    "com.android.printspooler",
+    "com.android.bips",
+    "com.android.wallpaperbackup"
+  ]
+}

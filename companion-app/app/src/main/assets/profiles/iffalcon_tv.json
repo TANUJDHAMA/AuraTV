@@ -1,0 +1,21 @@
+{
+  "id": "iffalcon_tv",
+  "name": "iFFALCON Android TV / Google TV",
+  "description": "Safe debloat for iFFALCON (TCL sub-brand) telemetry, promos, and duplicate services.",
+  "matchBrands": ["iffalcon"],
+  "matchDevices": ["iffalcon"],
+  "matchModels": ["iffalcon"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.tcl.tvweishi",
+    "com.tcl.useragreement",
+    "com.tcl.xian.StartandroidService",
+    "com.tcl.appmarket2",
+    "com.tcl.bi",
+    "com.tcl.partnercustomizer",
+    "com.google.android.feedback",
+    "com.android.printspooler"
+  ]
+}

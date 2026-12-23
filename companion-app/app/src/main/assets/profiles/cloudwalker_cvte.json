@@ -1,0 +1,22 @@
+{
+  "id": "cloudwalker_cvte",
+  "name": "CloudWalker / CVTE / Wisdom Share TV",
+  "description": "Safe debloat for ODM Android 7–11 smart TVs (CloudWalker, CVTE, Wisdom Share, VST).",
+  "matchBrands": ["cloudwalker", "cvte", "wisdomshare", "vst", "hisilicon"],
+  "matchDevices": ["cvte", "wisdomshare", "hi351", "hi352", "hi3751"],
+  "matchModels": ["cloudwalker", "wisdom share", "cvte", "vst"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "homeSwitchWarning": "Some ODM boards use a custom launcher as fallback; the 150 s watchdog will restore it automatically if needed.",
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.vstv.pisces.wave.launcher", "com.cvte.tv.launcher", "com.cloudwalker.launcher"],
+  "disablePackages": [
+    "com.CVTE.appmarket",
+    "com.cvte.ota",
+    "com.cloudwalker.ad",
+    "com.google.android.feedback",
+    "com.android.feedback",
+    "com.android.printspooler",
+    "com.android.bips",
+    "com.android.wallpaperbackup"
+  ]
+}

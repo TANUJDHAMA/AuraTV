@@ -1,0 +1,19 @@
+{
+  "id": "acer_tv",
+  "name": "Acer Android TV / Google TV",
+  "description": "Safe debloat for Acer (Indkal) smart TVs in India & global markets.",
+  "matchBrands": ["acer", "indkal"],
+  "matchDevices": ["acer", "indkal"],
+  "matchModels": ["acer", "ar32", "ar43", "ar50", "ar55", "ar65"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.google.android.feedback",
+    "com.google.android.play.games",
+    "com.android.feedback",
+    "com.android.printspooler",
+    "com.android.bips",
+    "com.android.wallpaperbackup"
+  ]
+}

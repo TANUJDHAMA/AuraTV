@@ -1,0 +1,21 @@
+{
+  "id": "skyworth_coocaa",
+  "name": "Skyworth / Coocaa / Metz TV",
+  "description": "Safe debloat for Skyworth, Coocaa & Metz Android TV / Google TV promo & telemetry apps.",
+  "matchBrands": ["skyworth", "coocaa", "metz"],
+  "matchDevices": ["skyworth", "coocaa", "metz"],
+  "matchModels": ["skyworth", "coocaa", "metz"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx", "com.tianci.movieplatform"],
+  "disablePackages": [
+    "com.coocaa.weather",
+    "in.coocaa.appstore",
+    "com.coocaa.smart.home",
+    "com.skyworth.screensaver",
+    "com.google.android.feedback",
+    "com.android.feedback",
+    "com.android.printspooler",
+    "com.android.bips"
+  ]
+}

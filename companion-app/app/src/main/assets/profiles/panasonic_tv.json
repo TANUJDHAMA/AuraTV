@@ -1,0 +1,19 @@
+{
+  "id": "panasonic_tv",
+  "name": "Panasonic Android TV / Google TV",
+  "description": "Safe debloat for Panasonic smart TV telemetry, demo modes, and unused services.",
+  "matchBrands": ["panasonic"],
+  "matchDevices": ["panasonic"],
+  "matchModels": ["panasonic", "th-"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.panasonic.viera.feedback",
+    "com.panasonic.demo",
+    "com.google.android.feedback",
+    "com.android.feedback",
+    "com.android.printspooler",
+    "com.android.bips"
+  ]
+}

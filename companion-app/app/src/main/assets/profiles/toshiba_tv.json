@@ -1,0 +1,20 @@
+{
+  "id": "toshiba_tv",
+  "name": "Toshiba Android TV / Fire TV Edition",
+  "description": "Safe debloat for Toshiba smart TVs. Protects Home switch on Fire OS variants.",
+  "matchBrands": ["toshiba"],
+  "matchDevices": ["toshiba"],
+  "matchModels": ["toshiba", "aftt"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "homeSwitchWarning": "If your Toshiba runs Fire OS, keep the stock launcher enabled unless you are sure it allows third-party Home.",
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx", "com.amazon.tv.launcher"],
+  "disablePackages": [
+    "com.google.android.feedback",
+    "com.amazon.advertisingidsettings",
+    "com.amazon.client.metrics",
+    "com.android.feedback",
+    "com.android.printspooler",
+    "com.android.bips"
+  ]
+}

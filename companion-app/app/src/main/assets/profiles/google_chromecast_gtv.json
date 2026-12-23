@@ -1,0 +1,19 @@
+{
+  "id": "google_chromecast_gtv",
+  "name": "Chromecast with Google TV / Streamer",
+  "description": "Safe debloat for Google TV dongles and Google TV Streamer (Sabrina, Boreal, Kirkwood).",
+  "matchBrands": ["google"],
+  "matchDevices": ["sabrina", "boreal", "kirkwood", "chromecast"],
+  "matchModels": ["chromecast", "google tv streamer"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.apps.tv.launcherx", "com.google.android.tvlauncher"],
+  "disablePackages": [
+    "com.google.android.feedback",
+    "com.google.android.videos",
+    "com.google.android.play.games",
+    "com.android.printspooler",
+    "com.android.bips",
+    "com.android.wallpaperbackup"
+  ]
+}

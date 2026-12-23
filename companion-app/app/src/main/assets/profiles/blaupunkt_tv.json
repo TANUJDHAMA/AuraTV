@@ -1,0 +1,19 @@
+{
+  "id": "blaupunkt_tv",
+  "name": "Blaupunkt / SPPL Android TV",
+  "description": "Safe debloat for Blaupunkt & SPPL (CyberSound / QLED) Android & Google TVs.",
+  "matchBrands": ["blaupunkt", "sppl", "superplastronics"],
+  "matchDevices": ["blaupunkt", "sppl"],
+  "matchModels": ["blaupunkt", "cybersound"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.netrange.portal.main",
+    "com.google.android.feedback",
+    "com.google.android.play.games",
+    "com.android.printspooler",
+    "com.android.bips",
+    "com.android.wallpaperbackup"
+  ]
+}

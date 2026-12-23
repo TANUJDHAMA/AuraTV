@@ -1,0 +1,18 @@
+{
+  "id": "infinix_tv",
+  "name": "Infinix / Itel Smart Android TV",
+  "description": "Safe debloat for Infinix & Itel (Transsion) smart TVs with low-RAM tuning.",
+  "matchBrands": ["infinix", "itel", "transsion"],
+  "matchDevices": ["infinix", "itel"],
+  "matchModels": ["infinix", "itel"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.google.android.feedback",
+    "com.android.feedback",
+    "com.android.printspooler",
+    "com.android.bips",
+    "com.android.wallpaperbackup"
+  ]
+}

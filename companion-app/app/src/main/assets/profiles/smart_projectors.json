@@ -1,0 +1,19 @@
+{
+  "id": "smart_projectors",
+  "name": "Smart Projectors (XGIMI / BenQ / JMGO / Epson)",
+  "description": "Safe debloat for Android TV & Google TV smart projectors (XGIMI, BenQ, JMGO, Epson, Nebula, Wanbo).",
+  "matchBrands": ["xgimi", "benq", "jmgo", "epson", "wanbo", "anker", "nebula", "fengmi", "formovie"],
+  "matchDevices": ["xgimi", "benq", "jmgo", "epson", "wanbo", "nebula"],
+  "matchModels": ["xgimi", "benq", "jmgo", "epson", "wanbo", "nebula", "formovie", "mogo", "halo", "horizon"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.google.android.feedback",
+    "com.google.android.play.games",
+    "com.android.feedback",
+    "com.android.printspooler",
+    "com.android.bips",
+    "com.android.wallpaperbackup"
+  ]
+}
