@@ -52,6 +52,7 @@ data class MainUiState(
     val selectedBloatPackages: Set<String> = emptySet(),
     val showBloatPicker: Boolean = false,
     val showWirelessPairGuide: Boolean = false,
+    val remoteStatus: String = "",
     val progress: Float = 0f,
     val logs: List<String> = emptyList(),
     val restorePoints: List<RestorePoint> = emptyList(),
@@ -313,10 +314,34 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(step = AppStep.CONNECT, error = null) }
     }
 
-    fun sendRemoteKey(keyCode: Int) {
-        val session = activeSession ?: return
+    fun sendRemoteKey(keyCode: Int, label: String = "Key $keyCode") {
+        val host = _state.value.deviceInfo?.host ?: return
         viewModelScope.launch(Dispatchers.IO) {
-            runCatching { session.shell("input keyevent $keyCode") }
+            try {
+                var session = activeSession
+                if (session == null) {
+                    val kp = storage.loadOrCreateKeyPair()
+                    val conn = AdbConnection(host, 5555, kp)
+                    conn.connect()
+                    session = AdbTvSession(host, conn)
+                    activeSession = session
+                }
+                try {
+                    session.shell("input keyevent $keyCode")
+                } catch (_: Throwable) {
+                    // Auto-reconnect once if TV closed idle ADB socket
+                    runCatching { session.close() }
+                    val kp = storage.loadOrCreateKeyPair()
+                    val conn = AdbConnection(host, 5555, kp)
+                    conn.connect()
+                    val fresh = AdbTvSession(host, conn)
+                    activeSession = fresh
+                    fresh.shell("input keyevent $keyCode")
+                }
+                _state.update { it.copy(remoteStatus = "Sent $label") }
+            } catch (t: Throwable) {
+                _state.update { it.copy(remoteStatus = "Failed: ${t.message ?: "disconnected"}") }
+            }
         }
     }
 

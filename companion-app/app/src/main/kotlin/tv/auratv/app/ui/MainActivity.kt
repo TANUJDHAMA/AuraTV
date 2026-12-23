@@ -566,11 +566,18 @@ private fun RemoteControlView(state: MainUiState, vm: MainViewModel, onGoStudio:
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceEvenly,
     ) {
+        if (state.remoteStatus.isNotBlank()) {
+            Text(
+                state.remoteStatus,
+                fontSize = 12.sp,
+                color = if (state.remoteStatus.startsWith("Failed")) AuraColors.Danger else AuraColors.Emerald,
+            )
+        }
         // Power row
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            RemoteKeyBtn(Icons.Rounded.ArrowBack, "Back") { vm.sendRemoteKey(4) }
-            RemoteKeyBtn(Icons.Rounded.Home, "Home") { vm.sendRemoteKey(3) }
-            RemoteKeyBtn(Icons.Rounded.PowerSettingsNew, "Power") { vm.sendRemoteKey(26) }
+            RemoteKeyBtn(Icons.Rounded.ArrowBack, "Back") { vm.sendRemoteKey(4, "Back") }
+            RemoteKeyBtn(Icons.Rounded.Home, "Home") { vm.sendRemoteKey(3, "Home") }
+            RemoteKeyBtn(Icons.Rounded.PowerSettingsNew, "Power") { vm.sendRemoteKey(26, "Power") }
         }
 
         // Circular D-Pad
@@ -582,16 +589,16 @@ private fun RemoteControlView(state: MainUiState, vm: MainViewModel, onGoStudio:
                 .border(1.dp, AuraColors.Border, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            IconButton(onClick = { vm.sendRemoteKey(19) }, modifier = Modifier.align(Alignment.TopCenter).padding(top = 12.dp)) {
+            IconButton(onClick = { vm.sendRemoteKey(19, "Up") }, modifier = Modifier.align(Alignment.TopCenter).padding(top = 12.dp)) {
                 Icon(Icons.Rounded.ArrowUpward, contentDescription = "Up", tint = AuraColors.TextPrimary)
             }
-            IconButton(onClick = { vm.sendRemoteKey(20) }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp)) {
+            IconButton(onClick = { vm.sendRemoteKey(20, "Down") }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp)) {
                 Icon(Icons.Rounded.ArrowDownward, contentDescription = "Down", tint = AuraColors.TextPrimary)
             }
-            IconButton(onClick = { vm.sendRemoteKey(21) }, modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp)) {
+            IconButton(onClick = { vm.sendRemoteKey(21, "Left") }, modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp)) {
                 Icon(Icons.Rounded.ArrowBack, contentDescription = "Left", tint = AuraColors.TextPrimary)
             }
-            IconButton(onClick = { vm.sendRemoteKey(22) }, modifier = Modifier.align(Alignment.CenterEnd).padding(end = 12.dp)) {
+            IconButton(onClick = { vm.sendRemoteKey(22, "Right") }, modifier = Modifier.align(Alignment.CenterEnd).padding(end = 12.dp)) {
                 Icon(Icons.Rounded.ArrowForward, contentDescription = "Right", tint = AuraColors.TextPrimary)
             }
             Box(
@@ -599,7 +606,7 @@ private fun RemoteControlView(state: MainUiState, vm: MainViewModel, onGoStudio:
                     .size(76.dp)
                     .clip(CircleShape)
                     .background(AuraColors.AuraGradient)
-                    .clickable { vm.sendRemoteKey(23) },
+                    .clickable { vm.sendRemoteKey(23, "OK") },
                 contentAlignment = Alignment.Center,
             ) {
                 Text("OK", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White)
@@ -608,9 +615,9 @@ private fun RemoteControlView(state: MainUiState, vm: MainViewModel, onGoStudio:
 
         // Volume row
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            RemoteKeyBtn(Icons.Rounded.VolumeDown, "Vol -") { vm.sendRemoteKey(25) }
-            RemoteKeyBtn(Icons.Rounded.VolumeOff, "Mute") { vm.sendRemoteKey(164) }
-            RemoteKeyBtn(Icons.Rounded.VolumeUp, "Vol +") { vm.sendRemoteKey(24) }
+            RemoteKeyBtn(Icons.Rounded.VolumeDown, "Vol -") { vm.sendRemoteKey(25, "Vol -") }
+            RemoteKeyBtn(Icons.Rounded.VolumeOff, "Mute") { vm.sendRemoteKey(164, "Mute") }
+            RemoteKeyBtn(Icons.Rounded.VolumeUp, "Vol +") { vm.sendRemoteKey(24, "Vol +") }
         }
     }
 }
