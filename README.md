@@ -59,9 +59,9 @@
 | :---: | :---: |
 | ![Volume HUD](assets/volume-hud.png) | ![Home Hold Menu](assets/home-hold-menu.png) |
 
-| Screensaver / Idle Clock |
-| :---: |
-| ![Screensaver](assets/screensaver.png) |
+| Screensaver / Idle Clock | Wallpaper Set Picker (10 Sets) |
+| :---: | :---: |
+| ![Screensaver](assets/screensaver.png) | ![Wallpaper Set Picker](assets/theme-picker.png) |
 
 ---
 
