@@ -125,6 +125,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(showRestoreSheet = show, restorePoints = storage.loadRestorePoints()) }
     }
 
+    fun deleteRestorePoint(id: String) {
+        storage.deleteRestorePoint(id)
+        _state.update { it.copy(restorePoints = storage.loadRestorePoints()) }
+    }
+
+    fun importRestorePoints(rawJson: String): Result<Int> = runCatching {
+        val count = storage.importRestorePointsJson(rawJson)
+        _state.update { it.copy(restorePoints = storage.loadRestorePoints()) }
+        count
+    }
+
     fun toggleBloatPicker(show: Boolean) {
         _state.update { it.copy(showBloatPicker = show) }
     }

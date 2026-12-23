@@ -10,7 +10,7 @@
 | App | Version | Release Asset | Details |
 | :--- | :--- | :--- | :--- |
 | **TV Launcher** | `1.0.1` | [`AuraTV-Launcher-v1.0.1.apk`](https://github.com/TANUJDHAMA/AuraTV/releases/tag/v1.0.1) | `AuraTV Home` (`tv.auratv.launcher`, `717 KB`) |
-| **Companion App** | `1.0.1` | [`AuraTV-v1.0.1.apk`](https://github.com/TANUJDHAMA/AuraTV/releases/tag/v1.0.1) | Android phone app (`tv.auratv.app`) with live Remote & 30 TV profiles |
+| **Companion App** | `1.0.2` | [`AuraTV-v1.0.2.apk`](https://github.com/TANUJDHAMA/AuraTV/releases/tag/v1.0.2) | Android phone app (`tv.auratv.app`) with Apps store, live Remote & 30 TV profiles |
 | **Live TV Player** | `1.0.2` | [`AuraTV-Player-v1.0.2.apk`](https://github.com/TANUJDHAMA/AuraTV/releases/tag/player-v1.0.2) | Lightweight IPTV player (`tv.auratv.player`, `5.46 MB`, TV + Mobile) |
 
 ---
@@ -48,7 +48,7 @@ On-demand APKs hosted cleanly in GitHub Releases (machine-readable manifest: [`a
 - **0 ms Inputs & HDMI-CEC panel**, **Wi-Fi & Network panel** (toggle, Private DNS cycle `Off → Auto → AdGuard`, signal dBm, TCP ping test), **5×2 App Library**, solid **Home hold menu** (`Move`, `Remove from Home`, real `Stop background`), **top-center Volume HUD** with smooth hold-to-ramp, and **auto-hiding true `0%` Mute pill**.
 - **Self-healing watchdog:** Keeps both `HomeKeyService` and `InputKeyService` enabled automatically and prompts `ACCESS_FINE_LOCATION` once if ever cleared.
 
-### AuraTV Companion App `1.0.1` (Android Phone)
+### AuraTV Companion App `1.0.2` (Android Phone)
 - **3-tab Studio / Remote / Backups UI** with TV-framed prism **"A"** adaptive icon (round-safe), icon-matched dark aurora wallpaper, and minimal seasonal particles.
 - **30 Validated Universal TV Profiles (`companion-app/app/src/main/assets/profiles/`):**
   Foxsky, Sony Bravia, TCL, Hisense, Xiaomi / Redmi / Mi Box / TV Stick, OnePlus, Realme, Philips, Kodak / Thomson, Onn Google TV, Amazon Fire TV, NVIDIA Shield, Chromecast with Google TV / Streamer, Skyworth / Coocaa / Metz, Haier, Sharp Aquos, Panasonic, Toshiba, Acer, Vu, Sansui / BPL, Blaupunkt / SPPL, Motorola / Nokia / MarQ, iFFALCON, Infinix / Itel, CloudWalker / CVTE, Smart Projectors (XGIMI / BenQ / JMGO / Epson / Nebula / Wanbo), AOSP TV Boxes (MeCool / Minix / Beelink / Tanix / Amlogic / Rockchip / Allwinner), and Generic Safe Mode.

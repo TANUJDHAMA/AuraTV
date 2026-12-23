@@ -3,9 +3,12 @@ package tv.auratv.app.ui
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,6 +38,8 @@ import androidx.compose.material.icons.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.PowerSettingsNew
@@ -89,7 +94,6 @@ private enum class AuraTab(val label: String, val icon: ImageVector) {
     STUDIO("Studio", Icons.Rounded.Tune),
     APPS("Apps", Icons.Rounded.Apps),
     REMOTE("Remote", Icons.Rounded.SettingsRemote),
-    BACKUPS("Backups", Icons.Rounded.History),
 }
 
 class MainActivity : ComponentActivity() {
@@ -109,6 +113,7 @@ class MainActivity : ComponentActivity() {
 fun AuraAppShell(vm: MainViewModel = viewModel()) {
     val state by vm.state.collectAsState()
     var activeTab by remember { mutableStateOf(AuraTab.STUDIO) }
+    var showBackups by remember { mutableStateOf(false) }
 
     Box(
         modifier = Modifier
@@ -183,14 +188,21 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
                         color = if (state.deviceInfo != null) AuraColors.Emerald else AuraColors.TextSecondary,
                     )
                 }
-                if (activeTab == AuraTab.STUDIO && state.step == AppStep.CONNECT) {
+                if (!showBackups && activeTab == AuraTab.STUDIO && state.step == AppStep.CONNECT) {
                     IconButton(onClick = { vm.startDiscovery() }) {
                         Icon(Icons.Rounded.Refresh, contentDescription = "Rescan", tint = AuraColors.TextSecondary)
                     }
-                } else if (activeTab == AuraTab.APPS) {
+                } else if (!showBackups && activeTab == AuraTab.APPS) {
                     IconButton(onClick = { vm.loadAppsCatalog(force = true) }) {
                         Icon(Icons.Rounded.Refresh, contentDescription = "Refresh catalog", tint = AuraColors.TextSecondary)
                     }
+                }
+                IconButton(onClick = { showBackups = !showBackups }) {
+                    Icon(
+                        Icons.Rounded.History,
+                        contentDescription = "Backups",
+                        tint = if (showBackups) AuraColors.Magenta else AuraColors.TextSecondary,
+                    )
                 }
             }
 
@@ -200,20 +212,29 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
                     .weight(1f)
                     .padding(horizontal = 20.dp),
             ) {
-                when (activeTab) {
-                    AuraTab.STUDIO -> when {
-                        state.awaitingApproval -> ApprovalView(vm)
-                        state.step == AppStep.CONNECT -> StudioConnectView(state, vm)
-                        state.step == AppStep.ANALYSE -> StudioConfigureView(state, vm)
-                        state.step == AppStep.APPLYING -> StudioProgressView(state)
-                        else -> StudioCompleteView(state, vm)
+                if (showBackups) {
+                    BackupsView(
+                        points = state.restorePoints,
+                        onRestore = {
+                            showBackups = false
+                            activeTab = AuraTab.STUDIO
+                            vm.restore(it)
+                        },
+                        onDelete = { vm.deleteRestorePoint(it.id) },
+                        onImportJson = { raw -> vm.importRestorePoints(raw) },
+                    )
+                } else {
+                    when (activeTab) {
+                        AuraTab.STUDIO -> when {
+                            state.awaitingApproval -> ApprovalView(vm)
+                            state.step == AppStep.CONNECT -> StudioConnectView(state, vm)
+                            state.step == AppStep.ANALYSE -> StudioConfigureView(state, vm)
+                            state.step == AppStep.APPLYING -> StudioProgressView(state)
+                            else -> StudioCompleteView(state, vm)
+                        }
+                        AuraTab.APPS -> AppsStoreView(state, vm, onGoStudio = { activeTab = AuraTab.STUDIO })
+                        AuraTab.REMOTE -> RemoteControlView(state, vm, onGoStudio = { activeTab = AuraTab.STUDIO })
                     }
-                    AuraTab.APPS -> AppsStoreView(state, vm, onGoStudio = { activeTab = AuraTab.STUDIO })
-                    AuraTab.REMOTE -> RemoteControlView(state, vm, onGoStudio = { activeTab = AuraTab.STUDIO })
-                    AuraTab.BACKUPS -> BackupsView(state.restorePoints, onRestore = {
-                        activeTab = AuraTab.STUDIO
-                        vm.restore(it)
-                    })
                 }
             }
 
@@ -244,7 +265,10 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
                                     .then(
                                         if (selected) Modifier.background(AuraColors.AuraGradient) else Modifier,
                                     )
-                                    .clickable { activeTab = tab }
+                                    .clickable {
+                                        showBackups = false
+                                        activeTab = tab
+                                    }
                                     .padding(vertical = 10.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -670,12 +694,55 @@ private fun RemoteKeyBtn(icon: ImageVector, label: String, onClick: () -> Unit) 
 }
 
 @Composable
-private fun BackupsView(points: List<RestorePoint>, onRestore: (RestorePoint) -> Unit) {
+private fun BackupsView(
+    points: List<RestorePoint>,
+    onRestore: (RestorePoint) -> Unit,
+    onDelete: (RestorePoint) -> Unit,
+    onImportJson: (String) -> Result<Int>,
+) {
+    val context = LocalContext.current
+    val importPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        runCatching {
+            val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                ?: error("Could not read file")
+            val count = onImportJson(raw).getOrThrow()
+            Toast.makeText(context, "Imported $count backup(s)", Toast.LENGTH_SHORT).show()
+        }.onFailure { err ->
+            Toast.makeText(context, "Import failed: ${err.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Spacer(Modifier.height(6.dp))
-        Text("Restore Points", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = AuraColors.TextPrimary)
-        Spacer(Modifier.height(4.dp))
-        Text("Every setup saves a local backup on this phone before changing anything.", fontSize = 13.sp, color = AuraColors.TextSecondary)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Restore Points", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = AuraColors.TextPrimary)
+                Spacer(Modifier.height(4.dp))
+                Text("Saved locally on this phone before changing your TV.", fontSize = 13.sp, color = AuraColors.TextSecondary)
+            }
+            Spacer(Modifier.width(8.dp))
+            Surface(
+                color = AuraColors.SurfaceRaised,
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, AuraColors.Border),
+                modifier = Modifier.clickable { importPicker.launch(arrayOf("application/json", "text/plain", "*/*")) },
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Rounded.FileUpload, contentDescription = "Import", tint = AuraColors.Magenta, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Import", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = AuraColors.TextPrimary)
+                }
+            }
+        }
         Spacer(Modifier.height(16.dp))
         if (points.isEmpty()) {
             AuraCard {
@@ -686,7 +753,7 @@ private fun BackupsView(points: List<RestorePoint>, onRestore: (RestorePoint) ->
                 points.forEachIndexed { idx, rp ->
                     if (idx > 0) AuraDivider()
                     Row(
-                        modifier = Modifier.padding(16.dp),
+                        modifier = Modifier.padding(start = 16.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
@@ -699,6 +766,14 @@ private fun BackupsView(points: List<RestorePoint>, onRestore: (RestorePoint) ->
                         }
                         TextButton(onClick = { onRestore(rp) }) {
                             Text("Restore", color = AuraColors.Coral, fontWeight = FontWeight.Bold)
+                        }
+                        IconButton(onClick = { onDelete(rp) }) {
+                            Icon(
+                                Icons.Rounded.DeleteOutline,
+                                contentDescription = "Delete backup",
+                                tint = Color(0xFFFF6B81),
+                                modifier = Modifier.size(20.dp),
+                            )
                         }
                     }
                 }

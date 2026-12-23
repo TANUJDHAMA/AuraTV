@@ -54,10 +54,9 @@ class AppStorage(private val context: Context) {
         }.getOrDefault(emptyList())
     }
 
-    fun saveRestorePoint(point: RestorePoint) {
-        val all = (listOf(point) + loadRestorePoints().filterNot { it.id == point.id }).take(20)
+    private fun writeAll(all: List<RestorePoint>) {
         val arr = JSONArray()
-        all.forEach { rp ->
+        all.take(20).forEach { rp ->
             val o = JSONObject()
                 .put("id", rp.id)
                 .put("timestampMs", rp.timestampMs)
@@ -73,5 +72,42 @@ class AppStorage(private val context: Context) {
             arr.put(o)
         }
         restoreFile.writeText(arr.toString(2))
+    }
+
+    fun saveRestorePoint(point: RestorePoint) {
+        val all = listOf(point) + loadRestorePoints().filterNot { it.id == point.id }
+        writeAll(all)
+    }
+
+    fun deleteRestorePoint(id: String) {
+        writeAll(loadRestorePoints().filterNot { it.id == id })
+    }
+
+    /** Imports either a JSON array of RestorePoints or a single RestorePoint JSON object. */
+    fun importRestorePointsJson(raw: String): Int {
+        val trimmed = raw.trim()
+        val arr = if (trimmed.startsWith("[")) JSONArray(trimmed) else JSONArray().put(JSONObject(trimmed))
+        val parsed = (0 until arr.length()).map { i ->
+            val o = arr.getJSONObject(i)
+            val pkgsArr = o.optJSONArray("disabledPackages") ?: JSONArray()
+            val pkgs = (0 until pkgsArr.length()).map { pkgsArr.getString(it) }
+            RestorePoint(
+                id = o.optString("id").ifBlank { "imp-${System.currentTimeMillis()}-$i" },
+                timestampMs = o.optLong("timestampMs", System.currentTimeMillis()),
+                tvDisplayName = o.optString("tvDisplayName", "Imported TV"),
+                tvHost = o.optString("tvHost", ""),
+                previousHomeComponent = o.optString("previousHomeComponent", ""),
+                disabledPackages = pkgs,
+                windowAnimScale = o.optString("windowAnimScale", "1.0"),
+                transitionAnimScale = o.optString("transitionAnimScale", "1.0"),
+                animatorDurationScale = o.optString("animatorDurationScale", "1.0"),
+                privateDnsMode = o.optString("privateDnsMode", "opportunistic"),
+                privateDnsSpecifier = o.optString("privateDnsSpecifier", ""),
+            )
+        }
+        if (parsed.isEmpty()) return 0
+        val existingIds = parsed.map { it.id }.toSet()
+        writeAll((parsed + loadRestorePoints().filterNot { it.id in existingIds }).sortedByDescending { it.timestampMs })
+        return parsed.size
     }
 }
