@@ -78,6 +78,11 @@
 | :---: | :---: |
 | ![Screensaver](assets/screensaver.png) | ![Wallpaper Set Picker](assets/theme-picker.png) |
 
+### AuraTV Companion App (Android Phone)
+| Connect (mDNS & Auto-Scan) | Customize Setup (Root & Profiles) | Live Remote |
+| :---: | :---: | :---: |
+| <img src="assets/mobile-connect.jpg" alt="AuraTV Companion Connect" width="240"/> | <img src="assets/mobile-setup.jpg" alt="AuraTV Companion Setup" width="240"/> | <img src="assets/mobile-remote.jpg" alt="AuraTV Companion Remote" width="240"/> |
+
 ### AuraTV Player (Live IPTV)
 | Channels (5-Column Grid) | Curated Categories (11 Clean Groups) |
 | :---: | :---: |
