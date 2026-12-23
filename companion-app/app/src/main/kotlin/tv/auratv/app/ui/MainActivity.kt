@@ -111,26 +111,33 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AuraColors.Background),
+            .background(
+                Brush.linearGradient(
+                    colors = listOf(
+                        Color(0xFF0E0B1A),
+                        Color(0xFF151026),
+                        Color(0xFF090710),
+                    ),
+                ),
+            ),
     ) {
-        // Subtle seasonal background particles matching time of year
-        SeasonalBackground()
-
-        // Diagonal aurora glow corner accent
+        // Matching soft magenta-violet radial aura from the app icon wallpaper
         Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(300.dp)
+                .fillMaxSize()
                 .background(
                     Brush.radialGradient(
                         colors = listOf(
-                            AuraColors.Magenta.copy(alpha = 0.16f),
-                            AuraColors.Violet.copy(alpha = 0.08f),
+                            Color(0x33FF3D81),
+                            Color(0x1F7B61FF),
                             Color.Transparent,
                         ),
                     ),
                 ),
         )
+
+        // Subtle seasonal background particles matching time of year
+        SeasonalBackground()
 
         Column(
             modifier = Modifier
@@ -147,12 +154,23 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
             ) {
                 Box(
                     modifier = Modifier
-                        .size(38.dp)
+                        .size(42.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(AuraColors.AuraGradient),
+                        .border(1.dp, Color(0x33FFFFFF), RoundedCornerShape(12.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("A", fontWeight = FontWeight.Black, fontSize = 20.sp, color = Color.White)
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_launcher_background),
+                        contentDescription = null,
+                        tint = Color.Unspecified,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_launcher_foreground),
+                        contentDescription = "AuraTV",
+                        tint = Color.Unspecified,
+                        modifier = Modifier.size(46.dp),
+                    )
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
