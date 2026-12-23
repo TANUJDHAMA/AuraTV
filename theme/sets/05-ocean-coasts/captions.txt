@@ -1,0 +1,4 @@
+01-wall.jpg|Golden Beach
+02-wall.jpg|Deep Blue Wave
+03-wall.jpg|Calm Horizon
+04-wall.jpg|Ocean Drift

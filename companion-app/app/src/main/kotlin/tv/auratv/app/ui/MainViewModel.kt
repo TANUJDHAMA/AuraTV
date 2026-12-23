@@ -216,7 +216,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
 
                 if (opts.installLauncher) {
-                    log("Pushing AuraTV Launcher v1.1 APK...", 0.25f)
+                    log("Pushing AuraTV Launcher 1.0.1 APK...", 0.25f)
                     val ctx = getApplication<Application>()
                     val afd = ctx.assets.openFd("launcher/AuraTV-Launcher-v1.apk")
                     val total = afd.length

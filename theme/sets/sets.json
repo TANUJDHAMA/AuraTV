@@ -1,0 +1,62 @@
+﻿[
+    {
+        "id":  "01-orbital-earth",
+        "title":  "Orbital Earth",
+        "effect":  "stars",
+        "count":  10
+    },
+    {
+        "id":  "02-winter-snow",
+        "title":  "Winter Snow",
+        "effect":  "snow",
+        "count":  4
+    },
+    {
+        "id":  "03-aurora-nights",
+        "title":  "Aurora Nights",
+        "effect":  "stars",
+        "count":  4
+    },
+    {
+        "id":  "04-mountains-mist",
+        "title":  "Misty Mountains",
+        "effect":  "none",
+        "count":  4
+    },
+    {
+        "id":  "05-ocean-coasts",
+        "title":  "Ocean Coasts",
+        "effect":  "none",
+        "count":  4
+    },
+    {
+        "id":  "06-desert-dunes",
+        "title":  "Desert Dunes",
+        "effect":  "none",
+        "count":  4
+    },
+    {
+        "id":  "07-forest-autumn",
+        "title":  "Autumn Forest",
+        "effect":  "leaves",
+        "count":  4
+    },
+    {
+        "id":  "08-city-neon",
+        "title":  "City Lights",
+        "effect":  "stars",
+        "count":  4
+    },
+    {
+        "id":  "09-space-nebula",
+        "title":  "Deep Space",
+        "effect":  "stars",
+        "count":  4
+    },
+    {
+        "id":  "10-festive-india",
+        "title":  "Festive India",
+        "effect":  "diwali",
+        "count":  4
+    }
+]

@@ -113,6 +113,9 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
             .fillMaxSize()
             .background(AuraColors.Background),
     ) {
+        // Subtle seasonal background particles matching time of year
+        SeasonalBackground()
+
         // Diagonal aurora glow corner accent
         Box(
             modifier = Modifier
