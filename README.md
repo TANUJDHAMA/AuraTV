@@ -9,7 +9,7 @@
 ## Downloads
 | App | Version | Release Asset | Details |
 | :--- | :--- | :--- | :--- |
-| **TV Launcher** | `1.0.1` | [`AuraTV-Launcher-v1.0.1.apk`](https://github.com/TANUJDHAMA/AuraTV/releases/tag/v1.0.1) | `AuraTV Home` (`tv.auratv.launcher`, `717 KB`) |
+| **TV Launcher** | `1.0.1` | [`AuraTV-Launcher-v1.0.1.apk`](https://github.com/TANUJDHAMA/AuraTV/releases/tag/v1.0.2) | `AuraTV Home` (`tv.auratv.launcher`, `717 KB`, Release) |
 | **Companion App** | `1.0.2` | [`AuraTV-v1.0.2.apk`](https://github.com/TANUJDHAMA/AuraTV/releases/tag/v1.0.2) | Android phone app (`tv.auratv.app`) with Apps store, live Remote & 30 TV profiles |
 | **Live TV Player** | `1.0.2` | [`AuraTV-Player-v1.0.2.apk`](https://github.com/TANUJDHAMA/AuraTV/releases/tag/player-v1.0.2) | Lightweight IPTV player (`tv.auratv.player`, `5.46 MB`, TV + Mobile) |
 
@@ -120,7 +120,7 @@ On-demand APKs hosted cleanly in GitHub Releases (machine-readable manifest: [`a
 ---
 
 ## Quick Setup
-- **Phone (No PC):** Install `AuraTV-v1.0.1.apk` from [Releases](https://github.com/TANUJDHAMA/AuraTV/releases/tag/v1.0.1), connect to your TV over Wi-Fi (`5555`), select your profile/options, and tap Apply.
+- **Phone (No PC):** Install `AuraTV-v1.0.2.apk` from [Releases](https://github.com/TANUJDHAMA/AuraTV/releases/tag/v1.0.2), connect to your TV over Wi-Fi (`5555`), select your profile/options, and tap Apply.
 - **Live TV Player:** Install [`AuraTV-Player-v1.0.2.apk`](https://github.com/TANUJDHAMA/AuraTV/releases/tag/player-v1.0.2) on your TV or Android phone, then go to **Settings → Favorites Config → Load Top 100** to instantly populate curated Hindi, Haryanvi, Punjabi & English HD channels.
 - **Windows PowerShell (Full Setup):** Run `./install-all.ps1` (supports auto-scanning via `./scripts/connect-tv.ps1`).
 - **Wallpaper Sets:** Copy `theme/sets/` to `/sdcard/Android/data/tv.auratv.launcher/files/wallpapers/` on your TV.
