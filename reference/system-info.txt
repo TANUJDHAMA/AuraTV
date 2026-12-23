@@ -1,0 +1,74 @@
+﻿=== DEVICE & BUILD ===
+HiDPT
+hi352l
+Hi3751V350
+Hi3751V352E_16BIT_DMO_4G_EMMC_D3-userdebug 9 PPR1.180610.011 eng.linyuj.20260618.155933 dev-keys
+9
+28
+armeabi-v7a
+
+=== DISPLAY & MEMORY ===
+Physical size: 1280x720
+Physical density: 160
+		total        used        free      shared     buffers
+Mem:              475         348         127           0           2
+-/+ buffers/cache:            345         129
+Swap:             350         103         247
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/block/mmcblk0p26 1.8G  611M  1.2G  33% /data
+/dev/root             1.2G  1.0G  177M  86% /
+
+=== REMOTE HOTKEYS (vs.cus.*) ===
+[vs.cus.app10]: [com.facebook.lite]
+[vs.cus.app11]: [tv.cloudwalker.channels]
+[vs.cus.app12]: [com.community.mbox.tv]
+[vs.cus.app13]: [com.streamhub.streamhub_app]
+[vs.cus.app1]: [app.fluffy]
+[vs.cus.app2]: [com.netflix.mediaclient]
+[vs.cus.app3]: [org.smarttube.stable]
+[vs.cus.app4]: [com.phlox.tvwebbrowser]
+[vs.cus.app5]: [com.android.vending]
+[vs.cus.app6]: [com.hisilicon.miracast]
+[vs.cus.app7]: [com.android.vending]
+[vs.cus.app8]: [com.graymatrix.did]
+[vs.cus.app9]: [com.android.browser]
+
+=== VOLUME KEYLAYOUT REMAP ===
+key 113   VOLUME_MUTE
+key 114   BUTTON_14
+key 115   BUTTON_15
+key 250   KEY_SOURCE
+
+=== LAUNCHER PRIV-APP & PERMISSIONS ===
+-rwxr-xr-x 1 root shell  675 2026-12-21 01:20 /system/bin/clear_vol_ctrl.sh
+-rw-r--r-- 1 root root   212 2026-12-21 01:14 /system/etc/init/clear_vol_ctrl.rc
+-rw-r--r-- 1 root root   359 2026-12-22 21:20 /system/etc/permissions/privapp-permissions-cleantvhome.xml
+
+/system/priv-app/CleanTvHome/:
+total 696
+drwxr-xr-x  2 root root   4096 2026-12-22 21:51 .
+drwxr-xr-x 32 root root   4096 2026-12-21 00:46 ..
+-rw-r--r--  1 root root 701420 2026-12-22 21:51 CleanTvHome.apk
+
+        android.permission.ACCESS_FINE_LOCATION: granted=true
+      android.permission.ACCESS_FINE_LOCATION
+      android.permission.CHANGE_WIFI_STATE
+      android.permission.CHANGE_WIFI_STATE: granted=true
+      android.permission.FORCE_STOP_PACKAGES
+      android.permission.FORCE_STOP_PACKAGES: granted=true
+      android.permission.MODIFY_AUDIO_SETTINGS
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      android.permission.WRITE_SECURE_SETTINGS
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      com.hisilicon.permission.COMMON_PERMISSION
+      com.hisilicon.permission.COMMON_PERMISSION: granted=true
+    codePath=/data/app/com.gathin.tvhome-RSXdD5mgf1Dz5kyLE5c2KA==
+    codePath=/system/priv-app/CleanTvHome
+    versionCode=21 minSdk=26 targetSdk=34
+    versionName=4.2
+
+=== AUDIO VOLUME CONTROLLER ===
+  mVolumeController=VolumeController(null,mVisible=false)
+
+=== ACCESSIBILITY SERVICES ===
+com.gathin.tvhome/com.gathin.tvhome.HomeKeyService:com.hisilicon.rmservice/com.hisilicon.rmservice.HiRMService:com.vstv.app.navigation/com.vstv.app.navigation.TvNavigation

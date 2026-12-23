@@ -1,0 +1,9 @@
+# Temporary backups & downloaded third-party APKs
+*.orig
+*.bak
+WifiConfigStore*
+tv-backup-*
+tv_apps/
+bootlogo/backup/
+scripts/ram-backup/
+*.log

@@ -1,0 +1,10 @@
+service clear_vol_ctrl /system/bin/clear_vol_ctrl.sh
+    class late_start
+    user root
+    group root
+    oneshot
+    disabled
+    seclabel u:r:init:s0
+
+on property:sys.boot_completed=1
+    start clear_vol_ctrl

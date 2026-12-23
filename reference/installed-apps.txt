@@ -1,0 +1,40 @@
+﻿=== USER INSTALLED APPS ===
+package:/data/app/com.community.mbox.tv-aq92J518XQCJTZqWLWh31g==/base.apk=com.community.mbox.tv
+package:/data/app/com.cxinventor.file.explorer-a46-Iu6XxH0geFngQ_py5g==/base.apk=com.cxinventor.file.explorer
+package:/data/app/com.google.android.youtube.tv-oYmFXeiNen18V5qenvh9jQ==/base.apk=com.google.android.youtube.tv
+package:/data/app/com.phlox.tvwebbrowser-YznzLwqQxoRzHnMvb5llvA==/base.apk=com.phlox.tvwebbrowser
+package:/data/app/com.streamhub.streamhub_app-UjQxmBhLiWOPWLxCxpK-Xg==/base.apk=com.streamhub.streamhub_app
+package:/data/app/org.localsend.localsend_app-7C2fjSvmte39SXe-iQTMlQ==/base.apk=org.localsend.localsend_app
+package:/data/app/org.smarttube.stable-7OJIj5ocoDVW4_rCD5p2vg==/base.apk=org.smarttube.stable
+package:/system/preinstall_apk/cw_channels/cw_channels.apk=tv.cloudwalker.channels
+
+=== APP VERSIONS ===
+
+=== DISABLED STOCK APPS ===
+package:com.android.backupconfirm
+package:com.android.bips
+package:com.android.bluetoothmidiservice
+package:com.android.browser
+package:com.android.cts.ctsshim
+package:com.android.cts.priv.ctsshim
+package:com.android.onetimeinitializer
+package:com.android.pacprocessor
+package:com.android.providers.blockednumber
+package:com.android.providers.contacts
+package:com.android.proxyhandler
+package:com.android.sharedstoragebackup
+package:com.android.simappdialog
+package:com.android.wallpaperbackup
+package:com.google.android.katniss
+package:com.hisilicon.miracast
+package:com.hisilicon.tv.vsfactorytest
+package:com.vstv.appstore
+package:com.vstv.diagnosis
+package:com.vstv.factory
+package:com.vstv.factorytest
+package:com.vstv.hi.ota
+package:com.vstv.hotel
+package:com.vstv.tv.assistant
+package:com.vstv.tvwizard
+package:com.vstv.upgradecenter
+package:org.vs.indic.input.method

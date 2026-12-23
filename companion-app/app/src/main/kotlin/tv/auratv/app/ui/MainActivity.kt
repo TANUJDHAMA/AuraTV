@@ -1,0 +1,835 @@
+package tv.auratv.app.ui
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.PowerSettingsNew
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.SettingsRemote
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Tv
+import androidx.compose.material.icons.rounded.VolumeDown
+import androidx.compose.material.icons.rounded.VolumeOff
+import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import tv.auratv.adb.session.RestorePoint
+import tv.auratv.app.R
+import java.text.DateFormat
+import java.util.Date
+
+private enum class AuraTab(val label: String, val icon: ImageVector) {
+    STUDIO("Studio", Icons.Rounded.Tune),
+    REMOTE("Remote", Icons.Rounded.SettingsRemote),
+    BACKUPS("Backups", Icons.Rounded.History),
+}
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            AuraTheme {
+                AuraAppShell()
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AuraAppShell(vm: MainViewModel = viewModel()) {
+    val state by vm.state.collectAsState()
+    var activeTab by remember { mutableStateOf(AuraTab.STUDIO) }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(AuraColors.Background),
+    ) {
+        // Diagonal aurora glow corner accent
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(300.dp)
+                .background(
+                    Brush.radialGradient(
+                        colors = listOf(
+                            AuraColors.Magenta.copy(alpha = 0.16f),
+                            AuraColors.Violet.copy(alpha = 0.08f),
+                            Color.Transparent,
+                        ),
+                    ),
+                ),
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding(),
+        ) {
+            // Original left-aligned AuraTV brand header
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(AuraColors.AuraGradient),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("A", fontWeight = FontWeight.Black, fontSize = 20.sp, color = Color.White)
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("AuraTV", fontWeight = FontWeight.Bold, fontSize = 19.sp, color = AuraColors.TextPrimary)
+                    Text(
+                        text = state.deviceInfo?.let { "Connected · ${it.displayName}" } ?: "Wireless TV Studio",
+                        fontSize = 12.sp,
+                        color = if (state.deviceInfo != null) AuraColors.Emerald else AuraColors.TextSecondary,
+                    )
+                }
+                if (activeTab == AuraTab.STUDIO && state.step == AppStep.CONNECT) {
+                    IconButton(onClick = { vm.startDiscovery() }) {
+                        Icon(Icons.Rounded.Refresh, contentDescription = "Rescan", tint = AuraColors.TextSecondary)
+                    }
+                }
+            }
+
+            // Tab body
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 20.dp),
+            ) {
+                when (activeTab) {
+                    AuraTab.STUDIO -> when {
+                        state.awaitingApproval -> ApprovalView(vm)
+                        state.step == AppStep.CONNECT -> StudioConnectView(state, vm)
+                        state.step == AppStep.ANALYSE -> StudioConfigureView(state, vm)
+                        state.step == AppStep.APPLYING -> StudioProgressView(state)
+                        else -> StudioCompleteView(state, vm)
+                    }
+                    AuraTab.REMOTE -> RemoteControlView(state, vm, onGoStudio = { activeTab = AuraTab.STUDIO })
+                    AuraTab.BACKUPS -> BackupsView(state.restorePoints, onRestore = {
+                        activeTab = AuraTab.STUDIO
+                        vm.restore(it)
+                    })
+                }
+            }
+
+            // Floating pill bottom navigation bar
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 14.dp),
+            ) {
+                Surface(
+                    color = Color(0xE6151322),
+                    shape = RoundedCornerShape(30.dp),
+                    border = BorderStroke(1.dp, AuraColors.Border),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(6.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        AuraTab.entries.forEach { tab ->
+                            val selected = activeTab == tab
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(24.dp))
+                                    .then(
+                                        if (selected) Modifier.background(AuraColors.AuraGradient) else Modifier,
+                                    )
+                                    .clickable { activeTab = tab }
+                                    .padding(vertical = 10.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        tab.icon,
+                                        contentDescription = tab.label,
+                                        tint = if (selected) Color.White else AuraColors.TextSecondary,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(
+                                        tab.label,
+                                        fontSize = 13.sp,
+                                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                                        color = if (selected) Color.White else AuraColors.TextSecondary,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (state.showBloatPicker) {
+        ModalBottomSheet(onDismissRequest = { vm.toggleBloatPicker(false) }, containerColor = AuraColors.Surface) {
+            PackagePickerSheet(state, vm)
+        }
+    }
+
+    if (state.showWirelessPairGuide) {
+        ModalBottomSheet(onDismissRequest = { vm.toggleWirelessPairGuide(false) }, containerColor = AuraColors.Surface) {
+            PairingGuideSheet { vm.toggleWirelessPairGuide(false) }
+        }
+    }
+}
+
+@Composable
+private fun StudioConnectView(state: MainUiState, vm: MainViewModel) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState()),
+    ) {
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "Tune your TV\nwithout a laptop.",
+            fontSize = 30.sp,
+            lineHeight = 36.sp,
+            fontWeight = FontWeight.Bold,
+            color = AuraColors.TextPrimary,
+        )
+        Spacer(Modifier.height(14.dp))
+
+        // Quick-stat strip
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            StatBadge("12 Profiles", Modifier.weight(1f))
+            StatBadge("Offline APK", Modifier.weight(1f))
+            StatBadge("Auto-Undo", Modifier.weight(1f))
+        }
+
+        Spacer(Modifier.height(18.dp))
+        Text("NEARBY TELEVISIONS", fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = AuraColors.TextMuted)
+        Spacer(Modifier.height(8.dp))
+
+        AuraCard {
+            if (state.discoveredTvs.isEmpty()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(18.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (state.scanning) {
+                        CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp, color = AuraColors.Magenta)
+                        Spacer(Modifier.width(12.dp))
+                        Text("Scanning local Wi-Fi for Android TVs…", fontSize = 13.sp, color = AuraColors.TextSecondary)
+                    } else {
+                        Text("No TV detected yet. Enter an IP address below.", fontSize = 13.sp, color = AuraColors.TextSecondary)
+                    }
+                }
+            } else {
+                state.discoveredTvs.forEachIndexed { i, tv ->
+                    if (i > 0) AuraDivider()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { vm.connect("${tv.host}:${tv.port}") }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            modifier = Modifier.size(38.dp).clip(CircleShape).background(AuraColors.SurfaceRaised),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(Icons.Rounded.Tv, contentDescription = null, tint = AuraColors.Coral, modifier = Modifier.size(20.dp))
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(tv.label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = AuraColors.TextPrimary)
+                            Text("${tv.host}:${tv.port} · ${tv.source}", fontSize = 12.sp, color = AuraColors.TextSecondary)
+                        }
+                        Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = AuraColors.TextMuted)
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(14.dp))
+        OutlinedTextField(
+            value = state.manualHost,
+            onValueChange = { vm.updateManualHost(it) },
+            placeholder = { Text("Manual IP:PORT (e.g. 192.168.1.50)", color = AuraColors.TextMuted, fontSize = 14.sp) },
+            singleLine = true,
+            shape = RoundedCornerShape(14.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = AuraColors.Surface,
+                unfocusedContainerColor = AuraColors.Surface,
+                focusedBorderColor = AuraColors.Magenta,
+                unfocusedBorderColor = AuraColors.Border,
+                focusedTextColor = AuraColors.TextPrimary,
+                unfocusedTextColor = AuraColors.TextPrimary,
+            ),
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        state.error?.let { err ->
+            Spacer(Modifier.height(8.dp))
+            Text(err, color = AuraColors.Danger, fontSize = 13.sp)
+        }
+
+        Spacer(Modifier.height(12.dp))
+        GradientButton(
+            text = if (state.connecting) "Connecting…" else "Connect TV",
+            enabled = !state.connecting && state.manualHost.isNotBlank(),
+            onClick = { vm.connect(state.manualHost) },
+        )
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            TextButton(onClick = { vm.toggleWirelessPairGuide(true) }) {
+                Text("Android 11–14 pairing steps", color = AuraColors.Violet, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+            }
+        }
+
+        Spacer(Modifier.height(10.dp))
+        AuthorCard()
+        Spacer(Modifier.height(10.dp))
+    }
+}
+
+@Composable
+private fun ApprovalView(vm: MainViewModel) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        CircularProgressIndicator(modifier = Modifier.size(46.dp), strokeWidth = 3.dp, color = AuraColors.Coral)
+        Spacer(Modifier.height(22.dp))
+        Text("Approve on your TV", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = AuraColors.TextPrimary)
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "Check \"Always allow\" and tap OK on the debugging prompt shown on your television.",
+            fontSize = 14.sp,
+            color = AuraColors.TextSecondary,
+            modifier = Modifier.padding(horizontal = 12.dp),
+        )
+        Spacer(Modifier.height(28.dp))
+        TextButton(onClick = { vm.backToConnect() }) {
+            Text("Cancel", color = AuraColors.TextSecondary)
+        }
+    }
+}
+
+@Composable
+private fun StudioConfigureView(state: MainUiState, vm: MainViewModel) {
+    val info = state.deviceInfo ?: return
+    val profile = state.matchedProfile ?: return
+    val opts = state.options
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState()),
+    ) {
+        AuraCard {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(info.displayName, fontSize = 19.sp, fontWeight = FontWeight.Bold, color = AuraColors.TextPrimary)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "Android ${info.androidVersion} · ${info.abi} · ${info.totalRamMb} MB RAM" +
+                        if (info.hasStandardTvInput) " · ${info.detectedInputCount} TIF inputs" else " · OEM source panel",
+                    fontSize = 12.sp,
+                    color = AuraColors.TextSecondary,
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "${profile.name}" + if (info.isUserDebug) " · Root mode" else "",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = AuraColors.Coral,
+                )
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
+        Text("CUSTOMISE SETUP", fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = AuraColors.TextMuted)
+        Spacer(Modifier.height(8.dp))
+
+        AuraCard {
+            ToggleItem("Install AuraTV Launcher", "Offline bundled APK", opts.installLauncher) {
+                vm.updateOptions { o -> o.copy(installLauncher = it) }
+            }
+            AuraDivider()
+            ToggleItem("Apply brand config.json", "Ambient glow & settings fallbacks", opts.pushConfigOverlay) {
+                vm.updateOptions { o -> o.copy(pushConfigOverlay = it) }
+            }
+            AuraDivider()
+            ToggleItem("Disable bloat packages", "${state.selectedBloatPackages.size} selected (reversible)", opts.disableBloat) {
+                vm.updateOptions { o -> o.copy(disableBloat = it) }
+            }
+            if (opts.disableBloat) {
+                AuraDivider()
+                Row(
+                    modifier = Modifier.fillMaxWidth().clickable { vm.toggleBloatPicker(true) }.padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("Pick individual packages", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = AuraColors.Violet, modifier = Modifier.weight(1f))
+                    Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = AuraColors.Violet, modifier = Modifier.size(18.dp))
+                }
+            }
+            AuraDivider()
+            ToggleItem("Speed & animation tuning", "0.4× transitions for low-RAM TVs", opts.speedTunings) {
+                vm.updateOptions { o -> o.copy(speedTunings = it) }
+            }
+            AuraDivider()
+            ToggleItem("AdGuard Private DNS", "System-wide ad & tracker filter", opts.adGuardDns) {
+                vm.updateOptions { o -> o.copy(adGuardDns = it) }
+            }
+            AuraDivider()
+            ToggleItem(
+                "Switch default Home",
+                if (profile.allowHomeSwitch) "Protected by 150 s auto-rollback" else "Clean-up only recommended",
+                opts.switchDefaultHome,
+            ) {
+                vm.updateOptions { o -> o.copy(switchDefaultHome = it) }
+            }
+            if (info.isUserDebug) {
+                AuraDivider()
+                ToggleItem("Root hidden API policy", "Enables deeper system tweaks", opts.rootEnableHiddenApi) {
+                    vm.updateOptions { o -> o.copy(rootEnableHiddenApi = it) }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(18.dp))
+        GradientButton("Apply AuraTV Setup", enabled = true) { vm.applySetup() }
+        Spacer(Modifier.height(8.dp))
+        TextButton(onClick = { vm.backToConnect() }, modifier = Modifier.fillMaxWidth()) {
+            Text("Switch TV", color = AuraColors.TextSecondary)
+        }
+        Spacer(Modifier.height(12.dp))
+    }
+}
+
+@Composable
+private fun StudioProgressView(state: MainUiState) {
+    Column(modifier = Modifier.fillMaxSize()) {
+        Spacer(Modifier.height(12.dp))
+        Text("Configuring TV…", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = AuraColors.TextPrimary)
+        Spacer(Modifier.height(14.dp))
+        LinearProgressIndicator(
+            progress = { state.progress },
+            color = AuraColors.Magenta,
+            trackColor = AuraColors.Border,
+            modifier = Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(50)),
+        )
+        Spacer(Modifier.height(18.dp))
+        AuraCard(modifier = Modifier.weight(1f)) {
+            Column(
+                modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                state.logs.forEach { Text(it, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = AuraColors.TextSecondary) }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+    }
+}
+
+@Composable
+private fun StudioCompleteView(state: MainUiState, vm: MainViewModel) {
+    val failed = state.error != null
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+    ) {
+        Spacer(Modifier.height(14.dp))
+        Box(
+            modifier = Modifier
+                .size(56.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(if (failed) AuraColors.Danger else AuraColors.Emerald),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.Black, modifier = Modifier.size(30.dp))
+        }
+        Spacer(Modifier.height(16.dp))
+        Text(if (failed) "Setup interrupted" else "TV is tuned.", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = AuraColors.TextPrimary)
+        Spacer(Modifier.height(6.dp))
+        Text(
+            state.error ?: "Restore point saved on this phone. Everything can be undone anytime from the Backups tab.",
+            fontSize = 13.sp,
+            color = AuraColors.TextSecondary,
+        )
+        Spacer(Modifier.height(18.dp))
+        AuraCard {
+            state.logs.takeLast(5).forEachIndexed { idx, line ->
+                if (idx > 0) AuraDivider()
+                Text(line, fontSize = 12.sp, color = AuraColors.TextPrimary, modifier = Modifier.padding(14.dp))
+            }
+        }
+        Spacer(Modifier.height(20.dp))
+        GradientButton("Done", enabled = true) { vm.backToConnect() }
+    }
+}
+
+@Composable
+private fun RemoteControlView(state: MainUiState, vm: MainViewModel, onGoStudio: () -> Unit) {
+    if (state.deviceInfo == null) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Icon(Icons.Rounded.SettingsRemote, contentDescription = null, tint = AuraColors.Violet, modifier = Modifier.size(48.dp))
+            Spacer(Modifier.height(14.dp))
+            Text("Connect a TV first", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = AuraColors.TextPrimary)
+            Spacer(Modifier.height(6.dp))
+            Text("Use the Studio tab to connect over Wi-Fi.", fontSize = 13.sp, color = AuraColors.TextSecondary)
+            Spacer(Modifier.height(16.dp))
+            GradientButton("Open Studio", enabled = true, onClick = onGoStudio)
+        }
+        return
+    }
+
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceEvenly,
+    ) {
+        // Power row
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            RemoteKeyBtn(Icons.Rounded.ArrowBack, "Back") { vm.sendRemoteKey(4) }
+            RemoteKeyBtn(Icons.Rounded.Home, "Home") { vm.sendRemoteKey(3) }
+            RemoteKeyBtn(Icons.Rounded.PowerSettingsNew, "Power") { vm.sendRemoteKey(26) }
+        }
+
+        // Circular D-Pad
+        Box(
+            modifier = Modifier
+                .size(220.dp)
+                .clip(CircleShape)
+                .background(AuraColors.Surface)
+                .border(1.dp, AuraColors.Border, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            IconButton(onClick = { vm.sendRemoteKey(19) }, modifier = Modifier.align(Alignment.TopCenter).padding(top = 12.dp)) {
+                Icon(Icons.Rounded.ArrowUpward, contentDescription = "Up", tint = AuraColors.TextPrimary)
+            }
+            IconButton(onClick = { vm.sendRemoteKey(20) }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp)) {
+                Icon(Icons.Rounded.ArrowDownward, contentDescription = "Down", tint = AuraColors.TextPrimary)
+            }
+            IconButton(onClick = { vm.sendRemoteKey(21) }, modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp)) {
+                Icon(Icons.Rounded.ArrowBack, contentDescription = "Left", tint = AuraColors.TextPrimary)
+            }
+            IconButton(onClick = { vm.sendRemoteKey(22) }, modifier = Modifier.align(Alignment.CenterEnd).padding(end = 12.dp)) {
+                Icon(Icons.Rounded.ArrowForward, contentDescription = "Right", tint = AuraColors.TextPrimary)
+            }
+            Box(
+                modifier = Modifier
+                    .size(76.dp)
+                    .clip(CircleShape)
+                    .background(AuraColors.AuraGradient)
+                    .clickable { vm.sendRemoteKey(23) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("OK", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White)
+            }
+        }
+
+        // Volume row
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            RemoteKeyBtn(Icons.Rounded.VolumeDown, "Vol -") { vm.sendRemoteKey(25) }
+            RemoteKeyBtn(Icons.Rounded.VolumeOff, "Mute") { vm.sendRemoteKey(164) }
+            RemoteKeyBtn(Icons.Rounded.VolumeUp, "Vol +") { vm.sendRemoteKey(24) }
+        }
+    }
+}
+
+@Composable
+private fun RemoteKeyBtn(icon: ImageVector, label: String, onClick: () -> Unit) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Surface(
+            color = AuraColors.Surface,
+            shape = CircleShape,
+            border = BorderStroke(1.dp, AuraColors.Border),
+            modifier = Modifier.size(56.dp).clickable(onClick = onClick),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = label, tint = AuraColors.TextPrimary)
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(label, fontSize = 11.sp, color = AuraColors.TextSecondary)
+    }
+}
+
+@Composable
+private fun BackupsView(points: List<RestorePoint>, onRestore: (RestorePoint) -> Unit) {
+    Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        Spacer(Modifier.height(6.dp))
+        Text("Restore Points", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = AuraColors.TextPrimary)
+        Spacer(Modifier.height(4.dp))
+        Text("Every setup saves a local backup on this phone before changing anything.", fontSize = 13.sp, color = AuraColors.TextSecondary)
+        Spacer(Modifier.height(16.dp))
+        if (points.isEmpty()) {
+            AuraCard {
+                Text("No backups saved yet.", fontSize = 14.sp, color = AuraColors.TextSecondary, modifier = Modifier.padding(18.dp))
+            }
+        } else {
+            AuraCard {
+                points.forEachIndexed { idx, rp ->
+                    if (idx > 0) AuraDivider()
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(rp.tvDisplayName, fontWeight = FontWeight.SemiBold, color = AuraColors.TextPrimary)
+                            Text(
+                                "${DateFormat.getDateTimeInstance().format(Date(rp.timestampMs))} · ${rp.disabledPackages.size} pkgs",
+                                fontSize = 12.sp,
+                                color = AuraColors.TextSecondary,
+                            )
+                        }
+                        TextButton(onClick = { onRestore(rp) }) {
+                            Text("Restore", color = AuraColors.Coral, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(20.dp))
+        AuthorCard()
+    }
+}
+
+@Composable
+private fun StatBadge(label: String, modifier: Modifier = Modifier) {
+    Surface(
+        modifier = modifier,
+        color = AuraColors.Surface,
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, AuraColors.Border),
+    ) {
+        Box(modifier = Modifier.padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
+            Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = AuraColors.TextSecondary)
+        }
+    }
+}
+
+@Composable
+private fun AuraCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        color = AuraColors.Surface,
+        shape = RoundedCornerShape(18.dp),
+        border = BorderStroke(1.dp, AuraColors.Border),
+    ) { Column { content() } }
+}
+
+@Composable
+private fun AuraDivider() {
+    HorizontalDivider(thickness = 1.dp, color = AuraColors.Border)
+}
+
+@Composable
+private fun ToggleItem(title: String, subtitle: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().clickable { onChange(!checked) }.padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = AuraColors.TextPrimary)
+            Text(subtitle, fontSize = 12.sp, color = AuraColors.TextSecondary)
+        }
+        Switch(
+            checked = checked,
+            onCheckedChange = onChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = Color.White,
+                checkedTrackColor = AuraColors.Magenta,
+                uncheckedThumbColor = AuraColors.TextSecondary,
+                uncheckedTrackColor = AuraColors.SurfaceRaised,
+            ),
+        )
+    }
+}
+
+@Composable
+private fun GradientButton(text: String, enabled: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(52.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .then(
+                if (enabled) Modifier.background(AuraColors.AuraGradient) else Modifier.background(AuraColors.SurfaceRaised),
+            )
+            .clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = if (enabled) Color.White else AuraColors.TextMuted)
+    }
+}
+
+@Composable
+private fun AuthorCard() {
+    val context = LocalContext.current
+    fun open(url: String) {
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+    }
+    AuraCard {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text("Built with \u2764\ufe0f by TANUJ DHAMA", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = AuraColors.TextPrimary)
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                SocialPill(R.drawable.ic_github, "GitHub") { open("https://github.com/TANUJDHAMA/AuraTV") }
+                SocialPill(R.drawable.ic_telegram, "Telegram") { open("https://t.me/hr_dhama") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SocialPill(iconRes: Int, label: String, onClick: () -> Unit) {
+    Surface(
+        color = AuraColors.SurfaceRaised,
+        shape = RoundedCornerShape(50),
+        border = BorderStroke(1.dp, AuraColors.Border),
+        modifier = Modifier.clickable(onClick = onClick),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(painter = painterResource(iconRes), contentDescription = label, tint = AuraColors.TextPrimary, modifier = Modifier.size(15.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(label, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = AuraColors.TextPrimary)
+        }
+    }
+}
+
+@Composable
+private fun PackagePickerSheet(state: MainUiState, vm: MainViewModel) {
+    val info = state.deviceInfo ?: return
+    val profile = state.matchedProfile ?: return
+    val present = profile.disablePackages.filter { info.installedPackages.contains(it) }
+    Column(modifier = Modifier.fillMaxWidth().padding(20.dp).verticalScroll(rememberScrollState())) {
+        Text("Select Packages", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = AuraColors.TextPrimary)
+        Spacer(Modifier.height(10.dp))
+        AuraCard {
+            present.forEachIndexed { idx, pkg ->
+                if (idx > 0) AuraDivider()
+                Row(
+                    modifier = Modifier.fillMaxWidth().clickable { vm.toggleBloatPackage(pkg) }.padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(
+                        checked = state.selectedBloatPackages.contains(pkg),
+                        onCheckedChange = { vm.toggleBloatPackage(pkg) },
+                        colors = CheckboxDefaults.colors(checkedColor = AuraColors.Magenta, checkmarkColor = Color.White),
+                    )
+                    Text(pkg, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = AuraColors.TextPrimary)
+                }
+            }
+        }
+        Spacer(Modifier.height(14.dp))
+        GradientButton("Save (${state.selectedBloatPackages.size} selected)", true) { vm.toggleBloatPicker(false) }
+        Spacer(Modifier.height(16.dp))
+    }
+}
+
+@Composable
+private fun PairingGuideSheet(onClose: () -> Unit) {
+    Column(modifier = Modifier.fillMaxWidth().padding(20.dp)) {
+        Text("Android 11–14 Pairing", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = AuraColors.TextPrimary)
+        Spacer(Modifier.height(6.dp))
+        Text("Run these 3 commands once from a computer:", fontSize = 13.sp, color = AuraColors.TextSecondary)
+        Spacer(Modifier.height(12.dp))
+        AuraCard {
+            Text(
+                "adb pair <TV_IP>:<PAIR_PORT> <CODE>\nadb connect <TV_IP>:<CONNECT_PORT>\nadb tcpip 5555",
+                fontFamily = FontFamily.Monospace,
+                fontSize = 12.sp,
+                color = AuraColors.Coral,
+                modifier = Modifier.padding(16.dp),
+            )
+        }
+        Spacer(Modifier.height(14.dp))
+        GradientButton("Got it", true, onClose)
+        Spacer(Modifier.height(16.dp))
+    }
+}
