@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowForward
@@ -86,6 +87,7 @@ import java.util.Date
 
 private enum class AuraTab(val label: String, val icon: ImageVector) {
     STUDIO("Studio", Icons.Rounded.Tune),
+    APPS("Apps", Icons.Rounded.Apps),
     REMOTE("Remote", Icons.Rounded.SettingsRemote),
     BACKUPS("Backups", Icons.Rounded.History),
 }
@@ -185,6 +187,10 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
                     IconButton(onClick = { vm.startDiscovery() }) {
                         Icon(Icons.Rounded.Refresh, contentDescription = "Rescan", tint = AuraColors.TextSecondary)
                     }
+                } else if (activeTab == AuraTab.APPS) {
+                    IconButton(onClick = { vm.loadAppsCatalog(force = true) }) {
+                        Icon(Icons.Rounded.Refresh, contentDescription = "Refresh catalog", tint = AuraColors.TextSecondary)
+                    }
                 }
             }
 
@@ -202,6 +208,7 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
                         state.step == AppStep.APPLYING -> StudioProgressView(state)
                         else -> StudioCompleteView(state, vm)
                     }
+                    AuraTab.APPS -> AppsStoreView(state, vm, onGoStudio = { activeTab = AuraTab.STUDIO })
                     AuraTab.REMOTE -> RemoteControlView(state, vm, onGoStudio = { activeTab = AuraTab.STUDIO })
                     AuraTab.BACKUPS -> BackupsView(state.restorePoints, onRestore = {
                         activeTab = AuraTab.STUDIO
@@ -251,7 +258,8 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
                                     Spacer(Modifier.width(6.dp))
                                     Text(
                                         tab.label,
-                                        fontSize = 13.sp,
+                                        fontSize = 12.sp,
+                                        maxLines = 1,
                                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                                         color = if (selected) Color.White else AuraColors.TextSecondary,
                                     )

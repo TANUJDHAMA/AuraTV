@@ -17,6 +17,8 @@ import tv.auratv.adb.session.TvProfile
 import tv.auratv.adb.wire.AdbConnection
 import tv.auratv.app.data.AppStorage
 import tv.auratv.app.data.ProfileLoader
+import tv.auratv.app.data.RemoteTvApp
+import tv.auratv.app.data.TvAppsCatalog
 import tv.auratv.app.discovery.DiscoveredTv
 import tv.auratv.app.discovery.TvDiscovery
 
@@ -35,6 +37,14 @@ data class SetupOptions(
     val switchDefaultHome: Boolean = true,
     val pushConfigOverlay: Boolean = true,
     val rootEnableHiddenApi: Boolean = false,
+)
+
+data class AppInstallState(
+    val status: String = "",
+    val progress: Float = 0f,
+    val busy: Boolean = false,
+    val installed: Boolean = false,
+    val error: String? = null,
 )
 
 data class MainUiState(
@@ -57,6 +67,10 @@ data class MainUiState(
     val logs: List<String> = emptyList(),
     val restorePoints: List<RestorePoint> = emptyList(),
     val showRestoreSheet: Boolean = false,
+    val catalogApps: List<RemoteTvApp> = emptyList(),
+    val catalogLoading: Boolean = false,
+    val catalogError: String? = null,
+    val appInstallStates: Map<String, AppInstallState> = emptyMap(),
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -346,6 +360,91 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     val hasActiveSession: Boolean get() = activeSession != null
+
+    fun loadAppsCatalog(force: Boolean = false) {
+        if (!force && (_state.value.catalogApps.isNotEmpty() || _state.value.catalogLoading)) return
+        viewModelScope.launch(Dispatchers.IO) {
+            _state.update { it.copy(catalogLoading = true, catalogError = null) }
+            try {
+                val list = TvAppsCatalog.fetchCatalog()
+                _state.update { it.copy(catalogApps = list, catalogLoading = false, catalogError = null) }
+            } catch (t: Throwable) {
+                _state.update {
+                    it.copy(
+                        catalogLoading = false,
+                        catalogError = t.message ?: "Connect to the internet to load TV apps.",
+                    )
+                }
+            }
+        }
+    }
+
+    fun downloadAndInstallApp(app: RemoteTvApp) {
+        val host = _state.value.deviceInfo?.host
+        if (host == null) {
+            _state.update {
+                it.copy(
+                    appInstallStates = it.appInstallStates + (app.id to AppInstallState(
+                        error = "Connect to your TV first in Studio.",
+                    )),
+                )
+            }
+            return
+        }
+        viewModelScope.launch(Dispatchers.IO) {
+            fun setSt(st: AppInstallState) {
+                _state.update { it.copy(appInstallStates = it.appInstallStates + (app.id to st)) }
+            }
+            setSt(AppInstallState(status = "Downloading…", progress = 0f, busy = true))
+            try {
+                val apkFile = TvAppsCatalog.downloadApk(getApplication(), app) { done, total ->
+                    val pct = if (total > 0) (done.toFloat() / total.toFloat()).coerceIn(0f, 1f) else 0f
+                    setSt(
+                        AppInstallState(
+                            status = "Downloading ${(pct * 100).toInt()}%",
+                            progress = pct * 0.55f,
+                            busy = true,
+                        ),
+                    )
+                }
+                setSt(AppInstallState(status = "Connecting to TV…", progress = 0.58f, busy = true))
+                var session = activeSession
+                if (session == null) {
+                    val kp = storage.loadOrCreateKeyPair()
+                    val conn = AdbConnection(host, 5555, kp)
+                    conn.connect()
+                    session = AdbTvSession(host, conn)
+                    activeSession = session
+                }
+                val total = apkFile.length()
+                apkFile.inputStream().use { stream ->
+                    val out = session.installApk(stream, total) { sent, tot ->
+                        val pct = if (tot > 0) (sent.toFloat() / tot.toFloat()).coerceIn(0f, 1f) else 0f
+                        setSt(
+                            AppInstallState(
+                                status = "Installing ${(pct * 100).toInt()}%",
+                                progress = 0.58f + pct * 0.40f,
+                                busy = true,
+                            ),
+                        )
+                    }
+                    if (!out.contains("Success", ignoreCase = true)) {
+                        throw IllegalStateException(out.lineSequence().lastOrNull().orEmpty().ifBlank { "Install failed" })
+                    }
+                }
+                setSt(AppInstallState(status = "Installed on TV", progress = 1f, busy = false, installed = true))
+            } catch (t: Throwable) {
+                setSt(
+                    AppInstallState(
+                        status = "",
+                        progress = 0f,
+                        busy = false,
+                        error = t.message ?: "Failed to install ${app.name}",
+                    ),
+                )
+            }
+        }
+    }
 
     override fun onCleared() {
         stopMdns?.invoke()
