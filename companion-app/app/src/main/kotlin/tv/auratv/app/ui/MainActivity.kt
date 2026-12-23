@@ -86,6 +86,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import tv.auratv.adb.session.RestorePoint
+import tv.auratv.adb.session.TvProfile
 import tv.auratv.app.R
 import java.text.DateFormat
 import java.util.Date
@@ -114,6 +115,8 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
     val state by vm.state.collectAsState()
     var activeTab by remember { mutableStateOf(AuraTab.STUDIO) }
     var showBackups by remember { mutableStateOf(false) }
+    var showProfilesSheet by remember { mutableStateOf(false) }
+    var infoSheetType by remember { mutableStateOf<String?>(null) }
 
     Box(
         modifier = Modifier
@@ -227,7 +230,12 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
                     when (activeTab) {
                         AuraTab.STUDIO -> when {
                             state.awaitingApproval -> ApprovalView(vm)
-                            state.step == AppStep.CONNECT -> StudioConnectView(state, vm)
+                            state.step == AppStep.CONNECT -> StudioConnectView(
+                            state = state,
+                            vm = vm,
+                            onShowProfiles = { showProfilesSheet = true },
+                            onShowInfo = { infoSheetType = it },
+                        )
                             state.step == AppStep.ANALYSE -> StudioConfigureView(state, vm)
                             state.step == AppStep.APPLYING -> StudioProgressView(state)
                             else -> StudioCompleteView(state, vm)
@@ -307,10 +315,50 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
             PairingGuideSheet { vm.toggleWirelessPairGuide(false) }
         }
     }
+
+    if (showProfilesSheet) {
+        ModalBottomSheet(onDismissRequest = { showProfilesSheet = false }, containerColor = AuraColors.Surface) {
+            SupportedProfilesSheet(state.allProfiles)
+        }
+    }
+
+    infoSheetType?.let { type ->
+        ModalBottomSheet(onDismissRequest = { infoSheetType = null }, containerColor = AuraColors.Surface) {
+            if (type == "offline") {
+                FeatureInfoSheet(
+                    title = "Works 100% Offline",
+                    subtitle = "No laptop, no USB cables, no cloud servers.",
+                    bullets = listOf(
+                        "Bundled Launcher APK" to "AuraTV Home is built right inside this phone app and pushed directly to your TV over local Wi-Fi.",
+                        "All 30 TV Profiles Built In" to "Device detection, bloat rules, and safe config overlays work completely without internet.",
+                        "Optional Apps Tab Only" to "Only the optional extra apps in the Apps tab (like AuraTV Player, SmartTube, MovieBox) download from GitHub when you're online.",
+                        "Private & Local" to "Your ADB key and TV restore points stay strictly on this phone — nothing is uploaded anywhere.",
+                    ),
+                    onClose = { infoSheetType = null },
+                )
+            } else {
+                FeatureInfoSheet(
+                    title = "Auto-Undo & Backups",
+                    subtitle = "Protected by a 150-second safety watchdog.",
+                    bullets = listOf(
+                        "Automatic Snapshot First" to "Before disabling any package or switching Home, AuraTV saves your original launcher, animation scales, DNS, and package list locally.",
+                        "150 s Safety Watchdog" to "If switching default Home ever gets stuck or disconnects, the TV automatically rolls back to your stock launcher after 150 seconds.",
+                        "Top-Right Backups Icon" to "Tap the History icon in the top-right corner anytime to view saved restore points, restore your TV with one tap, import a backup JSON, or delete old snapshots.",
+                    ),
+                    onClose = { infoSheetType = null },
+                )
+            }
+        }
+    }
 }
 
 @Composable
-private fun StudioConnectView(state: MainUiState, vm: MainViewModel) {
+private fun StudioConnectView(
+    state: MainUiState,
+    vm: MainViewModel,
+    onShowProfiles: () -> Unit,
+    onShowInfo: (String) -> Unit,
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -326,11 +374,23 @@ private fun StudioConnectView(state: MainUiState, vm: MainViewModel) {
         )
         Spacer(Modifier.height(14.dp))
 
-        // Quick-stat strip
+        // Quick-stat strip (all 3 interactive)
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatBadge("12 Profiles", Modifier.weight(1f))
-            StatBadge("Offline APK", Modifier.weight(1f))
-            StatBadge("Auto-Undo", Modifier.weight(1f))
+            StatBadge(
+                label = "${state.allProfiles.size} Profiles",
+                modifier = Modifier.weight(1f),
+                onClick = onShowProfiles,
+            )
+            StatBadge(
+                label = "Offline APK",
+                modifier = Modifier.weight(1f),
+                onClick = { onShowInfo("offline") },
+            )
+            StatBadge(
+                label = "Auto-Undo",
+                modifier = Modifier.weight(1f),
+                onClick = { onShowInfo("undo") },
+            )
         }
 
         Spacer(Modifier.height(18.dp))
@@ -785,16 +845,167 @@ private fun BackupsView(
 }
 
 @Composable
-private fun StatBadge(label: String, modifier: Modifier = Modifier) {
+private fun FeatureInfoSheet(
+    title: String,
+    subtitle: String,
+    bullets: List<Pair<String, String>>,
+    onClose: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp)
+            .verticalScroll(rememberScrollState()),
+    ) {
+        Text(title, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = AuraColors.TextPrimary)
+        Spacer(Modifier.height(4.dp))
+        Text(subtitle, fontSize = 13.sp, color = AuraColors.TextSecondary)
+        Spacer(Modifier.height(14.dp))
+        AuraCard {
+            bullets.forEachIndexed { idx, (head, body) ->
+                if (idx > 0) AuraDivider()
+                Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                    Text(head, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = AuraColors.TextPrimary)
+                    Spacer(Modifier.height(2.dp))
+                    Text(body, fontSize = 12.sp, color = AuraColors.TextSecondary, lineHeight = 17.sp)
+                }
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+        GradientButton("Got it", enabled = true, onClick = onClose)
+        Spacer(Modifier.height(22.dp))
+    }
+}
+
+@Composable
+private fun StatBadge(
+    label: String,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+) {
     Surface(
-        modifier = modifier,
+        modifier = modifier.then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         color = AuraColors.Surface,
         shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(1.dp, AuraColors.Border),
+        border = BorderStroke(1.dp, if (onClick != null) AuraColors.Magenta.copy(alpha = 0.45f) else AuraColors.Border),
     ) {
         Box(modifier = Modifier.padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
-            Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = AuraColors.TextSecondary)
+            Text(
+                label,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = if (onClick != null) AuraColors.TextPrimary else AuraColors.TextSecondary,
+            )
         }
+    }
+}
+
+@Composable
+private fun SupportedProfilesSheet(profiles: List<TvProfile>) {
+    var query by remember { mutableStateOf("") }
+    val filtered = remember(profiles, query) {
+        val q = query.trim().lowercase()
+        val sorted = profiles.sortedBy { it.name.lowercase() }
+        if (q.isEmpty()) sorted
+        else sorted.filter {
+            it.name.lowercase().contains(q) ||
+                it.description.lowercase().contains(q) ||
+                it.matchBrands.any { b -> b.lowercase().contains(q) }
+        }
+    }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp)
+            .verticalScroll(rememberScrollState()),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                "Supported TVs",
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
+                color = AuraColors.TextPrimary,
+                modifier = Modifier.weight(1f),
+            )
+            Surface(
+                color = Color(0x26FF3D81),
+                shape = RoundedCornerShape(50),
+            ) {
+                Text(
+                    "${profiles.size} profiles",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = AuraColors.Magenta,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            placeholder = { Text("Search brand or chipset…", fontSize = 13.sp, color = AuraColors.TextMuted) },
+            singleLine = true,
+            shape = RoundedCornerShape(14.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = AuraColors.Magenta,
+                unfocusedBorderColor = AuraColors.Border,
+                focusedContainerColor = AuraColors.SurfaceRaised,
+                unfocusedContainerColor = AuraColors.SurfaceRaised,
+                focusedTextColor = AuraColors.TextPrimary,
+                unfocusedTextColor = AuraColors.TextPrimary,
+                cursorColor = AuraColors.Magenta,
+            ),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(Modifier.height(12.dp))
+        AuraCard {
+            if (filtered.isEmpty()) {
+                Text(
+                    "No matching profiles.",
+                    fontSize = 13.sp,
+                    color = AuraColors.TextSecondary,
+                    modifier = Modifier.padding(16.dp),
+                )
+            } else {
+                filtered.forEachIndexed { idx, p ->
+                    if (idx > 0) AuraDivider()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                p.name,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = AuraColors.TextPrimary,
+                            )
+                            if (p.description.isNotBlank()) {
+                                Text(
+                                    p.description,
+                                    fontSize = 11.sp,
+                                    color = AuraColors.TextSecondary,
+                                    lineHeight = 15.sp,
+                                )
+                            }
+                            Spacer(Modifier.height(3.dp))
+                            Text(
+                                buildString {
+                                    if (p.disablePackages.isNotEmpty()) append("${p.disablePackages.size} bloat rules · ")
+                                    append(if (p.allowHomeSwitch) "Home switch supported" else "Safe mode")
+                                },
+                                fontSize = 10.sp,
+                                color = if (p.allowHomeSwitch) AuraColors.Emerald else AuraColors.Coral,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(24.dp))
     }
 }
 
