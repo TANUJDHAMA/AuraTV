@@ -1,99 +1,83 @@
-# AuraTV (`v1`)
+# AuraTV
 
-**Make any Android TV feel like an Apple TV — from your phone or PC.**
+**Universal Android TV Launcher & Wireless Companion Studio** — built for fast, clean, living-room-first TVs (even on 475 MB RAM) with **30 safe TV brand profiles**, **10 curated wallpaper sets**, and **live weather & holiday theming**.
 
-**AuraTV** is a unified, universal Android TV overhaul pairing:
-1. **`AuraTV-Launcher-v1.apk`** — A fast, 10-foot Apple TV-style launcher (`43 MB` PSS RAM on `475 MB` TVs) with dynamic app-color ambient glow, live weather & AQI, top-center Volume HUD, auto-hiding `0%` Mute, 5×2 App Library, Wi-Fi & Private DNS panel with ping test, and instant Inputs & HDMI-CEC.
-2. **`AuraTV-v1.apk`** — A sleek OLED **Android phone companion app** (`Android 8+`) with **no laptop or cables needed**: auto-discovers TVs over Wi-Fi, detects `dumpsys tv_input` capabilities, ships **12 TV brand profiles**, lets you pick every single bloat package manually, saves local restore points, and protects Home switching with a **150-second safety watchdog**.
+<p align="center">
+  <img src="assets/home.png" alt="AuraTV Home 1.0.1" width="900"/>
+</p>
 
----
-
-## Download (`v1`)
-
-Grab both APKs from the **[`v1` Release](https://github.com/TANUJDHAMA/AuraTV/releases/tag/v1)**:
-- **`AuraTV-v1.apk`** — Phone Companion App (bundles `AuraTV-Launcher-v1.apk` offline inside)
-- **`AuraTV-Launcher-v1.apk`** — TV Launcher APK
+## Downloads — [`v1.0.1`](https://github.com/TANUJDHAMA/AuraTV/releases/tag/v1.0.1)
+| App | File | Details |
+| :--- | :--- | :--- |
+| **TV Launcher** | `AuraTV-Launcher-v1.0.1.apk` | `AuraTV Home 1.0.1` (`com.gathin.tvhome`, `717 KB`) |
+| **Companion App** | `AuraTV-v1.0.1.apk` | Android phone app (`tv.auratv.app`) with bundled launcher & live Remote |
 
 ---
 
-## Demo Walkthrough
+## Features
 
-[Watch full TV walkthrough — `assets/demo.mp4`](assets/demo.mp4)
+### AuraTV Home `1.0.1` (TV Launcher)
+- **Apple TV-inspired 10-foot UI:** Pixel-aligned clock & top-right pills (`Inputs`, `USB`, `Wi-Fi`, `App Library`, `Settings`), crisp `48sp` hero title, balanced `198dp` dock tiles in a `24dp` glass tray.
+- **10 Curated Wallpaper Sets (46 × `1280×720` photos in `theme/sets/`):**
+  `Orbital Earth`, `Winter Snow`, `Aurora Nights`, `Misty Mountains`, `Ocean Coasts`, `Desert Dunes`, `Autumn Forest`, `City Lights`, `Deep Space`, `Festive India`.
+- **Unified `WALLPAPER & AMBIENT` inside Launcher Settings** (all `◀ Left / Right ▶` D-pad navigable):
+  - **Wallpaper set** — cycle all 10 sets or press OK to browse
+  - **Wallpaper change** — Every Wake / Lock, 5 / 15 / 30 / 60 min, or Fixed
+  - **Live effects** — `Auto (Weather & Holidays)` (Christmas snow, New Year confetti, Holi colors, Diwali sparks, Valentine's petals, Halloween leaves + optional Open-Meteo live weather) or pick any effect manually
+  - **Theme tint** — subtle top ambient color wash or `Off`
+  - **App glow** — scales `ambient`, `heroArt`, and focus accent cleanly (`Off` = zero color shift)
+  - **Low-RAM mode** — disables particles & tint (0% CPU) while keeping all 10 wallpaper sets
+- **Synced Lock / Idle Clock Screen:** Shares the active wallpaper set, current photo, and live ambient particles with Home.
+- **0 ms Inputs & HDMI-CEC panel**, **Wi-Fi & Network panel** (toggle, Private DNS cycle `Off → Auto → AdGuard`, signal dBm, TCP ping test), **5×2 App Library**, solid **Home hold menu** (`Move`, `Remove from Home`, real `Stop background`), **top-center Volume HUD** with smooth hold-to-ramp, and **auto-hiding true `0%` Mute pill**.
+- **Self-healing watchdog:** Keeps both `HomeKeyService` and `InputKeyService` enabled automatically and prompts `ACCESS_FINE_LOCATION` once if ever cleared.
+
+### AuraTV Companion App `1.0.1` (Android Phone)
+- **3-tab Studio / Remote / Backups UI** with TV-framed prism **"A"** adaptive icon (round-safe), icon-matched dark aurora wallpaper, and minimal seasonal particles.
+- **30 Validated Universal TV Profiles (`companion-app/app/src/main/assets/profiles/`):**
+  Foxsky, Sony Bravia, TCL, Hisense, Xiaomi / Redmi / Mi Box / TV Stick, OnePlus, Realme, Philips, Kodak / Thomson, Onn Google TV, Amazon Fire TV, NVIDIA Shield, Chromecast with Google TV / Streamer, Skyworth / Coocaa / Metz, Haier, Sharp Aquos, Panasonic, Toshiba, Acer, Vu, Sansui / BPL, Blaupunkt / SPPL, Motorola / Nokia / MarQ, iFFALCON, Infinix / Itel, CloudWalker / CVTE, Smart Projectors (XGIMI / BenQ / JMGO / Epson / Nebula / Wanbo), AOSP TV Boxes (MeCool / Minix / Beelink / Tanix / Amlogic / Rockchip / Allwinner), and Generic Safe Mode.
+- **150-second Home-switch safety watchdog**, local restore points, manual bloat package picker, and auto-reconnecting live Remote D-pad tab.
 
 ---
 
 ## Screenshots
 
-### Home Screen & Top-Center Volume HUD
-| Home Screen (Dynamic App-Color Glow) | Top-Center Volume HUD |
+*(Personal Wi-Fi names, local IPs, and locations are blurred for privacy.)*
+
+| Home (with falling snow) | Launcher Settings (`WALLPAPER & AMBIENT`) |
 | :---: | :---: |
-| ![Home Screen](assets/home.png) | ![Volume HUD](assets/volume-hud.png) |
+| ![Home](assets/home.png) | ![Launcher Settings](assets/launcher-settings.png) |
 
-### 10-Foot System Panels
-| Control Center | Inputs & HDMI-CEC | Wi-Fi & Network + Ping Test |
-| :---: | :---: | :---: |
-| ![Control Center](assets/quicksettings.png) | ![Inputs & CEC](assets/inputs-cec.png) | ![Wi-Fi Panel](assets/wifi-panel.png) |
-
-### App Library & Clean Hold Menu
-| 5×2 App Library Grid | Home Hold Menu (`Move` · `Remove` · `Stop background`) |
+| Control Center | Wi-Fi & Network Panel |
 | :---: | :---: |
-| ![App Library](assets/app-library.png) | ![Home Hold Menu](assets/home-hold-menu.png) |
+| ![Control Center](assets/quicksettings.png) | ![Wi-Fi Panel](assets/wifi-panel.png) |
 
-### Screensaver & Boot Experience
-| Ambient Clock Screensaver | Google TV Boot Splash | Google Boot Animation |
-| :---: | :---: | :---: |
-| ![Screensaver](assets/screensaver.png) | ![Boot Splash](bootlogo/google-tv-splash.jpg) | ![Boot Animation](assets/bootanimation.png) |
+| Inputs & HDMI-CEC | App Library (5×2) |
+| :---: | :---: |
+| ![Inputs & CEC](assets/inputs-cec.png) | ![App Library](assets/app-library.png) |
 
----
+| Volume HUD | Home Hold Menu |
+| :---: | :---: |
+| ![Volume HUD](assets/volume-hud.png) | ![Home Hold Menu](assets/home-hold-menu.png) |
 
-## Supported TVs (12 Built-In Profiles)
-
-| Brand / Family | Mode |
-| :--- | :--- |
-| **Foxsky / HiSilicon (`Hi3751V350` / `hi352l`)** | Full root/priv-app mode (inputs, CEC, volume overlay, keylayout, boot splash) |
-| **TCL**, **Xiaomi / Redmi**, **Hisense**, **Sony Bravia**, **OnePlus**, **Realme**, **Philips**, **onn. Google TV**, **Kodak / Thomson / Blaupunkt** | Standard ADB no-root mode + `config.json` overlay + 150 s watchdog |
-| **Amazon Fire TV** | Clean-up only (keeps Fire TV Home safe) |
-| **Any other Android TV (`Android 8+`)** | Safe generic fallback profile |
+| Screensaver / Idle Clock |
+| :---: |
+| ![Screensaver](assets/screensaver.png) |
 
 ---
 
-## Quick Start
-
-### Option 1 — From Your Android Phone (No Laptop)
-1. Install **`AuraTV-v1.apk`** on your phone (`Android 8+`).
-2. On your TV, enable **Developer options → Network / USB debugging** (same Wi-Fi).
-3. Open **AuraTV**, tap your TV, approve **"Allow USB debugging?"** on the TV, customise options, and tap **Make it clean**.
-
-### Option 2 — From PC (Full Root Setup for Foxsky / HiSilicon)
-```powershell
-git clone https://github.com/TANUJDHAMA/AuraTV.git
-cd AuraTV
-.\scripts\connect-tv.ps1 -RunInstall
-```
+## Demo Video
+[Watch demo.mp4](assets/demo.mp4)
 
 ---
 
-## Repository Structure
-
-```text
-AuraTV/
-├── assets/                  # TV screenshots & demo.mp4 walkthrough
-├── bootanimation/           # Google bootvideo.mp4
-├── bootlogo/                # Google TV boot splash & flasher
-├── companion-app/           # AuraTV Android phone app (Kotlin + Compose, 12 profiles)
-├── prebuilt/                # Prebuilt launcher APK & privapp-permissions XML
-├── reference/               # Verified TV apps, stock baseline & system-info snapshot
-├── scripts/                 # connect-tv.ps1, setup-tv.ps1, remap-remote.ps1, clear_vol_ctrl, restore.ps1
-├── theme/                   # Aerial config.json & NASA ISS wallpapers
-└── install-all.ps1          # One-command PC installer
-```
+## Quick Setup
+- **Phone (No PC):** Install `AuraTV-v1.0.1.apk` from [Releases](https://github.com/TANUJDHAMA/AuraTV/releases/tag/v1.0.1), connect to your TV over Wi-Fi (`5555`), select your profile/options, and tap Apply.
+- **Windows PowerShell (Full Setup):** Run `./install-all.ps1` (supports auto-scanning via `./scripts/connect-tv.ps1`).
+- **Wallpaper Sets:** Copy `theme/sets/` to `/sdcard/Android/data/com.gathin.tvhome/files/wallpapers/` on your TV.
 
 ---
 
-## Credits & Author
-
-**Built with ❤️ by TANUJ DHAMA** — [GitHub](https://github.com/TANUJDHAMA/AuraTV) · [Telegram](https://t.me/hr_dhama)
-
-- Launcher base inspired by [`Gathin23/cleanyourtv`](https://github.com/Gathin23/cleanyourtv) (MIT License).
-- Phone companion UX inspired by [`udhaykumarbala/cleanyourtv-app`](https://github.com/udhaykumarbala/cleanyourtv-app).
-- Weather & AQI powered by [Open-Meteo](https://open-meteo.com/).
+<p align="center">
+  Built with ❤️ by <b>TANUJ DHAMA</b><br/>
+  <a href="https://github.com/TANUJDHAMA/AuraTV">GitHub</a> · <a href="https://t.me/hr_dhama">Telegram</a>
+</p>
