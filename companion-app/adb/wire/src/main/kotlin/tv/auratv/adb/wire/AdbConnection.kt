@@ -30,6 +30,7 @@ class AdbConnection(
     private var output: OutputStream? = null
     private val localIdCounter = AtomicInteger(1)
     private var remoteBanner: String = ""
+    private var peerMaxPayload: Int = 4096
     private val ioLock = Any()
 
     val banner: String get() = remoteBanner
@@ -55,6 +56,7 @@ class AdbConnection(
             val pkt = AdbProtocol.readPacket(inp)
             when (pkt.command) {
                 AdbProtocol.A_CNXN -> {
+                    peerMaxPayload = if (pkt.arg1 > 0) pkt.arg1.coerceIn(4096, AdbProtocol.MAX_PAYLOAD) else 4096
                     remoteBanner = String(pkt.payload, Charsets.UTF_8).trimEnd('\u0000')
                     return
                 }
@@ -161,8 +163,9 @@ class AdbConnection(
         sendHdr.put(pathSpec)
         writeSync(sendHdr.array())
 
-        // DATA chunks (max 64 KB each)
-        val buffer = ByteArray(64 * 1024)
+        // DATA chunks strictly bounded by peer MAX_PAYLOAD (never exceed adbd packet limit)
+        val maxDataBytes = (minOf(peerMaxPayload, 32 * 1024) - 8).coerceAtLeast(1024)
+        val buffer = ByteArray(maxDataBytes)
         var sent = 0L
         while (true) {
             val read = stream.read(buffer)

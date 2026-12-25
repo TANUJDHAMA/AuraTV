@@ -107,7 +107,23 @@ class AdbTvSession(
     ): String {
         val remotePath = "/data/local/tmp/$remoteTmpName"
         connection.pushFile(stream, totalBytes, remotePath, onProgress = onProgress)
-        val out = shell("pm install -r -g $remotePath")
+        shell("chmod 644 $remotePath 2>/dev/null || true")
+        // Verify full file arrived (catches truncated sync transfers cleanly)
+        val remoteSizeRaw = shell("wc -c < $remotePath 2>/dev/null || echo 0").trim()
+        val remoteSize = remoteSizeRaw.lineSequence().firstOrNull()?.trim()?.toLongOrNull() ?: 0L
+        if (totalBytes > 0 && remoteSize > 0 && remoteSize != totalBytes) {
+            shell("rm -f $remotePath")
+            error("Transfer incomplete ($remoteSize / $totalBytes bytes). Check Wi-Fi and retry.")
+        }
+        // Step 1: Universal install without -g (avoids Android 11+/OnePlus/Google TV permission rejection)
+        var out = shell("pm install -r -d $remotePath 2>&1")
+        // Step 2: Fallback to cmd package install with -t
+        if (!out.contains("Success", ignoreCase = true)) {
+            val out2 = shell("cmd package install -r -d -t $remotePath 2>&1")
+            if (out2.contains("Success", ignoreCase = true) || out2.isNotBlank()) {
+                out = if (out2.contains("Success", ignoreCase = true)) out2 else "$out\n$out2".trim()
+            }
+        }
         shell("rm -f $remotePath")
         return out
     }
@@ -173,7 +189,7 @@ class AdbTvSession(
     fun close() = connection.close()
 
     companion object {
-        const val LAUNCHER_PKG = "com.gathin.tvhome"
+        const val LAUNCHER_PKG = "tv.auratv.launcher"
         const val WATCHDOG_CANCEL_FLAG = "/data/local/tmp/.auratv_watchdog_ok"
         const val WATCHDOG_PID_FILE = "/data/local/tmp/.auratv_watchdog.pid"
 

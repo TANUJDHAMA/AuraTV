@@ -243,18 +243,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 if (opts.installLauncher) {
                     log("Pushing AuraTV Launcher 1.0.1 APK...", 0.25f)
                     val ctx = getApplication<Application>()
-                    val afd = ctx.assets.openFd("launcher/AuraTV-Launcher-v1.apk")
-                    val total = afd.length
-                    ctx.assets.open("launcher/AuraTV-Launcher-v1.apk").use { stream ->
-                        val installOut = session.installApk(stream, total) { sent, tot ->
-                            if (tot > 0) {
-                                val pct = 0.25f + (sent.toFloat() / tot.toFloat()) * 0.30f
-                                _state.update { cur -> cur.copy(progress = pct) }
-                            }
+                    val apkBytes = ctx.assets.open("launcher/AuraTV-Launcher-v1.apk").use { it.readBytes() }
+                    val total = apkBytes.size.toLong()
+                    val installOut = session.installApk(apkBytes.inputStream(), total) { sent, tot ->
+                        if (tot > 0) {
+                            val pct = 0.25f + (sent.toFloat() / tot.toFloat()) * 0.30f
+                            _state.update { cur -> cur.copy(progress = pct) }
                         }
-                        log("Launcher install: ${installOut.lineSequence().lastOrNull().orEmpty()}", 0.58f)
                     }
-                    afd.close()
+                    if (!installOut.contains("Success", ignoreCase = true)) {
+                        val reason = installOut.lineSequence()
+                            .map { it.trim() }
+                            .firstOrNull { it.isNotEmpty() }
+                            ?: "Unknown package manager error"
+                        throw IllegalStateException("Launcher install failed: $reason")
+                    }
+                    log("Launcher install: Success", 0.58f)
                     session.grantLauncherPermissions()
                     log("Granted ACCESS_FINE_LOCATION & WRITE_SECURE_SETTINGS", 0.64f)
                     if (opts.pushConfigOverlay && profile.launcherConfigJson.isNotBlank()) {
