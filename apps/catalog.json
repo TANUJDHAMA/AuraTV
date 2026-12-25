@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "releaseTag": "apps-v1",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "apps": [
     {
       "id": "auratv-player",
@@ -39,8 +39,8 @@
       "category": "Movies & Shows",
       "description": "OTT mirror streaming hub for Android TV.",
       "fileName": "NetMirror-StreamHub-arm32.apk",
-      "sizeBytes": 55722491,
-      "abi": "armeabi-v7a",
+      "sizeBytes": 53773710,
+      "abi": "arm64-v8a, armeabi-v7a",
       "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/NetMirror-StreamHub-arm32.apk"
     },
     {
