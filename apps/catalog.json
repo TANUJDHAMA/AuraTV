@@ -35,11 +35,11 @@
     },
     {
       "id": "netmirror-tv",
-      "name": "NetMirror TV",
+      "name": "ModMirror TV",
       "category": "Movies & Shows",
-      "description": "OTT mirror streaming hub for Android TV.",
+      "description": "Ad-free modded OTT mirror streaming hub for Android TV.",
       "fileName": "NetMirror-StreamHub-arm32.apk",
-      "sizeBytes": 53773710,
+      "sizeBytes": 57161995,
       "abi": "arm64-v8a, armeabi-v7a",
       "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/NetMirror-StreamHub-arm32.apk"
     },
