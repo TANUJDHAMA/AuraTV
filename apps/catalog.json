@@ -34,14 +34,14 @@
       "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/MovieBoxTV-arm32.apk"
     },
     {
-      "id": "netmirror-tv",
-      "name": "ModMirror TV",
+      "id": "modmirror",
+      "name": "ModMirror",
       "category": "Movies & Shows",
-      "description": "Ad-free modded OTT mirror streaming hub for Android TV.",
-      "fileName": "NetMirror-StreamHub-arm32.apk",
+      "description": "Movies, Series & Live TV streaming hub in HD & 4K for Android TV & Mobile.",
+      "fileName": "ModMirror.apk",
       "sizeBytes": 57161995,
       "abi": "arm64-v8a, armeabi-v7a",
-      "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/NetMirror-StreamHub-arm32.apk"
+      "url": "https://github.com/TANUJDHAMA/AuraTV/releases/download/apps-v1/ModMirror.apk"
     },
     {
       "id": "cloud-tv-channels",
