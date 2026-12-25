@@ -16,8 +16,10 @@ import tv.auratv.adb.session.TvDeviceInfo
 import tv.auratv.adb.session.TvProfile
 import tv.auratv.adb.wire.AdbConnection
 import tv.auratv.app.data.AppStorage
+import tv.auratv.app.data.AppUpdater
 import tv.auratv.app.data.ProfileLoader
 import tv.auratv.app.data.RemoteTvApp
+import tv.auratv.app.data.RemoteVersionInfo
 import tv.auratv.app.data.TvAppsCatalog
 import tv.auratv.app.discovery.DiscoveredTv
 import tv.auratv.app.discovery.TvDiscovery
@@ -71,6 +73,11 @@ data class MainUiState(
     val catalogLoading: Boolean = false,
     val catalogError: String? = null,
     val appInstallStates: Map<String, AppInstallState> = emptyMap(),
+    val availableUpdate: RemoteVersionInfo? = null,
+    val updateDownloading: Boolean = false,
+    val updateProgress: Float = 0f,
+    val updateStatus: String = "",
+    val updateError: String? = null,
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -89,6 +96,61 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         startDiscovery()
+        checkForSelfUpdate()
+    }
+
+    fun checkForSelfUpdate(onResult: ((String) -> Unit)? = null) {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val manifest = AppUpdater.fetchManifest()
+                val remote = manifest.companion
+                val localCode = AppUpdater.currentVersionCode(getApplication())
+                val localName = AppUpdater.currentVersionName(getApplication())
+                if (remote != null && remote.versionCode > localCode) {
+                    _state.update { it.copy(availableUpdate = remote, updateError = null) }
+                    onResult?.invoke("Update found: v${remote.versionName}")
+                } else {
+                    onResult?.invoke("Up to date (v$localName)")
+                }
+            } catch (t: Throwable) {
+                onResult?.invoke("Could not check updates: ${t.message ?: "offline"}")
+            }
+        }
+    }
+
+    fun dismissUpdateDialog() {
+        if (!_state.value.updateDownloading) {
+            _state.update { it.copy(availableUpdate = null, updateError = null) }
+        }
+    }
+
+    fun downloadAndInstallSelfUpdate() {
+        val info = _state.value.availableUpdate ?: return
+        if (_state.value.updateDownloading) return
+        viewModelScope.launch(Dispatchers.IO) {
+            _state.update { it.copy(updateDownloading = true, updateProgress = 0f, updateStatus = "Downloading…", updateError = null) }
+            try {
+                val apk = AppUpdater.downloadUpdateApk(
+                    context = getApplication(),
+                    info = info,
+                    fileName = "AuraTV-v${info.versionName}.apk",
+                ) { done, total ->
+                    val pct = if (total > 0) (done.toFloat() / total.toFloat()).coerceIn(0f, 1f) else 0f
+                    _state.update { it.copy(updateProgress = pct, updateStatus = "Downloading ${(pct * 100).toInt()}%…") }
+                }
+                _state.update { it.copy(updateDownloading = false, updateProgress = 1f, updateStatus = "Opening installer…") }
+                AppUpdater.promptInstallApk(getApplication(), apk)
+            } catch (t: Throwable) {
+                _state.update {
+                    it.copy(
+                        updateDownloading = false,
+                        updateProgress = 0f,
+                        updateStatus = "",
+                        updateError = t.message ?: "Update failed",
+                    )
+                }
+            }
+        }
     }
 
     fun startDiscovery() {

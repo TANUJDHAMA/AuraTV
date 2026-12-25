@@ -29,6 +29,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +40,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import tv.auratv.player.core.AppUpdater
 import tv.auratv.player.core.SyncEngine
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -167,6 +170,8 @@ fun SettingsScreen(store: Store) {
 @Composable
 private fun AboutCard() {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var checking by remember { mutableStateOf(false) }
     fun openUrl(url: String) {
         runCatching {
             context.startActivity(
@@ -252,6 +257,22 @@ private fun AboutCard() {
             ) {
                 Icon(Icons.Telegram, contentDescription = "Telegram", tint = Aura.TextSecondary, modifier = Modifier.size(16.dp))
                 Text("Contact: TG", color = Aura.TextSecondary, style = MaterialTheme.typography.labelMedium)
+            }
+            TvButton(
+                text = if (checking) "Checking…" else "Check for updates",
+                enabled = !checking,
+            ) {
+                scope.launch {
+                    checking = true
+                    val upd = AppUpdater.checkForUpdate(context)
+                    checking = false
+                    val msg = if (upd != null) {
+                        "Update v${upd.versionName} available — restart app to install"
+                    } else {
+                        "Up to date (v${AppUpdater.currentVersionName(context)})"
+                    }
+                    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }

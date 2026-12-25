@@ -25,15 +25,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,9 +49,13 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.core.animateFloatAsState
+import kotlinx.coroutines.launch
+import tv.auratv.player.core.AppUpdater
+import tv.auratv.player.core.PlayerUpdateInfo
 
 /** The four sections of the app - nothing more, nothing less. */
 enum class Section(val label: String, val icon: ImageVector) {
@@ -68,6 +77,17 @@ fun App(store: Store) {
     var sectionName by rememberSaveable { mutableStateOf(Section.CHANNELS.name) }
     val current = Section.valueOf(sectionName)
     val playRequest by store.playRequest.collectAsState()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var availableUpdate by remember { mutableStateOf<PlayerUpdateInfo?>(null) }
+    var updating by remember { mutableStateOf(false) }
+    var updateProgress by remember { mutableFloatStateOf(0f) }
+    var updateStatus by remember { mutableStateOf("") }
+    var updateError by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(Unit) {
+        availableUpdate = AppUpdater.checkForUpdate(context)
+    }
 
     Box(Modifier.fillMaxSize()) {
         AuraBackground()
@@ -114,6 +134,75 @@ fun App(store: Store) {
         }
 
         playRequest?.let { PlayerScreen(store, it) }
+
+        availableUpdate?.let { upd ->
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.72f))
+                    .padding(24.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Column(
+                    Modifier
+                        .widthIn(max = 460.dp)
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(Aura.Surface)
+                        .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(20.dp))
+                        .padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text("Update Available", style = MaterialTheme.typography.headlineSmall, color = Aura.TextPrimary)
+                    Text(
+                        "AuraTV Player v${AppUpdater.currentVersionName(context)} → v${upd.versionName}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Aura.Magenta,
+                    )
+                    if (upd.changelog.isNotBlank()) {
+                        Text(upd.changelog, style = MaterialTheme.typography.bodyMedium, color = Aura.TextSecondary)
+                    }
+                    if (updating) {
+                        LinearProgressIndicator(
+                            progress = { updateProgress },
+                            color = Aura.Magenta,
+                            trackColor = Aura.SurfaceRaised,
+                            modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(999.dp)),
+                        )
+                        Text(updateStatus, style = MaterialTheme.typography.labelMedium, color = Aura.TextSecondary)
+                    } else if (updateError != null) {
+                        Text(updateError ?: "", style = MaterialTheme.typography.labelMedium, color = Aura.Danger)
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        TvButton(
+                            if (updating) "Downloading…" else "Update Now",
+                            filled = true,
+                            enabled = !updating,
+                        ) {
+                            scope.launch {
+                                updating = true
+                                updateError = null
+                                updateStatus = "Downloading…"
+                                try {
+                                    AppUpdater.downloadAndInstall(context, upd) { pct, msg ->
+                                        updateProgress = pct
+                                        updateStatus = msg
+                                    }
+                                    updating = false
+                                } catch (t: Throwable) {
+                                    updating = false
+                                    updateError = t.message ?: "Update failed"
+                                }
+                            }
+                        }
+                        if (!updating) {
+                            TvButton("Later") { availableUpdate = null }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

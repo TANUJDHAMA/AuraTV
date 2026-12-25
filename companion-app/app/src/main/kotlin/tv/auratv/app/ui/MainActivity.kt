@@ -218,6 +218,7 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
                 if (showBackups) {
                     BackupsView(
                         points = state.restorePoints,
+                        vm = vm,
                         onRestore = {
                             showBackups = false
                             activeTab = AuraTab.STUDIO
@@ -350,6 +351,74 @@ fun AuraAppShell(vm: MainViewModel = viewModel()) {
             }
         }
     }
+    state.availableUpdate?.let { upd ->
+        val ctx = LocalContext.current
+        val curVer = remember { tv.auratv.app.data.AppUpdater.currentVersionName(ctx) }
+        ModalBottomSheet(
+            onDismissRequest = { vm.dismissUpdateDialog() },
+            containerColor = AuraColors.Surface,
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 26.dp),
+            ) {
+                Text("Update Available", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = AuraColors.TextPrimary)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "AuraTV v$curVer → v${upd.versionName}",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = AuraColors.Magenta,
+                )
+                if (upd.changelog.isNotBlank()) {
+                    Spacer(Modifier.height(12.dp))
+                    AuraCard {
+                        Text(
+                            upd.changelog,
+                            fontSize = 13.sp,
+                            color = AuraColors.TextSecondary,
+                            lineHeight = 18.sp,
+                            modifier = Modifier.padding(14.dp),
+                        )
+                    }
+                }
+                if (state.updateDownloading) {
+                    Spacer(Modifier.height(14.dp))
+                    LinearProgressIndicator(
+                        progress = { state.updateProgress },
+                        color = AuraColors.Magenta,
+                        trackColor = AuraColors.SurfaceRaised,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(999.dp)),
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(state.updateStatus, fontSize = 12.sp, color = AuraColors.TextSecondary)
+                } else if (state.updateError != null) {
+                    Spacer(Modifier.height(10.dp))
+                    Text(state.updateError.orEmpty(), fontSize = 12.sp, color = Color(0xFFFF6B81))
+                }
+                Spacer(Modifier.height(16.dp))
+                GradientButton(
+                    text = if (state.updateDownloading) "Downloading…" else "Update Now",
+                    enabled = !state.updateDownloading,
+                    onClick = { vm.downloadAndInstallSelfUpdate() },
+                )
+                if (!state.updateDownloading) {
+                    Spacer(Modifier.height(6.dp))
+                    TextButton(
+                        onClick = { vm.dismissUpdateDialog() },
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                    ) {
+                        Text("Later", color = AuraColors.TextSecondary)
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -474,7 +543,7 @@ private fun StudioConnectView(
         }
 
         Spacer(Modifier.height(10.dp))
-        AuthorCard()
+        AuthorCard(vm)
         Spacer(Modifier.height(10.dp))
     }
 }
@@ -756,6 +825,7 @@ private fun RemoteKeyBtn(icon: ImageVector, label: String, onClick: () -> Unit) 
 @Composable
 private fun BackupsView(
     points: List<RestorePoint>,
+    vm: MainViewModel,
     onRestore: (RestorePoint) -> Unit,
     onDelete: (RestorePoint) -> Unit,
     onImportJson: (String) -> Result<Int>,
@@ -840,7 +910,7 @@ private fun BackupsView(
             }
         }
         Spacer(Modifier.height(20.dp))
-        AuthorCard()
+        AuthorCard(vm)
     }
 }
 
@@ -1065,7 +1135,7 @@ private fun GradientButton(text: String, enabled: Boolean, onClick: () -> Unit) 
 }
 
 @Composable
-private fun AuthorCard() {
+private fun AuthorCard(vm: MainViewModel? = null) {
     val context = LocalContext.current
     fun open(url: String) {
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
@@ -1080,6 +1150,25 @@ private fun AuthorCard() {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 SocialPill(R.drawable.ic_github, "GitHub") { open("https://github.com/TANUJDHAMA/AuraTV") }
                 SocialPill(R.drawable.ic_telegram, "Telegram") { open("https://t.me/hr_dhama") }
+            }
+            if (vm != null) {
+                Spacer(Modifier.height(6.dp))
+                TextButton(
+                    onClick = {
+                        vm.checkForSelfUpdate { msg ->
+                            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    },
+                ) {
+                    Text(
+                        "v${tv.auratv.app.data.AppUpdater.currentVersionName(context)} · Check for updates",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = AuraColors.Magenta,
+                    )
+                }
             }
         }
     }
